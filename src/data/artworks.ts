@@ -169,8 +169,32 @@ const workingRecords: Record<string, WorkingRecord> = {
     visualNoteRu: 'Сидящая фигура со склонённой головой намечена свободными красноватыми линиями. Более плотная штриховка волос и нижней части композиции противопоставлена лёгкому контуру плеча и корпуса.',
     visualNoteEn: 'A seated figure with a bowed head is outlined in free reddish lines. Denser hatching in the hair and lower part of the composition contrasts with the delicate contours of the shoulder and torso.',
   },
+  // YP-027–031: preliminary visual descriptions from the catalogue screenshot; fine details remain unverified.
+  'YP-027': {
+    motifs: ['figure', 'space', 'colour-line'],
+    visualNoteRu: 'Тёмный вертикальный силуэт выделяется правее центра охристого поля. Небольшие пятна по краям листа уравновешивают композицию, не нарушая её свободного пространства.',
+    visualNoteEn: 'A dark upright silhouette stands out to the right of centre in an ochre field. Small marks near the edges balance the composition without disturbing its open space.',
+  },
+  'YP-028': {
+    motifs: ['figure', 'colour-line'],
+    visualNoteRu: 'Несколько фигурных контуров проступают на тёплом оранжевом фоне. Диагональные линии связывают центральные мотивы, а более плотные штрихи в нижней части удерживают горизонтальную композицию.',
+    visualNoteEn: 'Several figurative outlines emerge against a warm orange ground. Diagonal lines connect the central motifs, while denser strokes in the lower area anchor the horizontal composition.',
+  },
+  'YP-029': {
+    motifs: ['figure', 'colour-line'],
+    visualNoteRu: 'Согнутая фигура со склонённой головой заключена в округлое красновато-охристое пятно. Плотная верхняя часть композиции постепенно переходит в вытянутые, более лёгкие штрихи внизу.',
+    visualNoteEn: 'A bent figure with a bowed head is enclosed in a rounded reddish-ochre area. The dense upper part gradually gives way to elongated, lighter strokes below.',
+  },
   'YP-030': {
     authorPassepartout: true,
+    motifs: ['figure', 'fantasy', 'space'],
+    visualNoteRu: 'Небольшая фигура в тёплых оранжевых тонах словно удерживается в воздухе. Разнонаправленные линии и согнутые конечности передают движение, а свободное поле бумаги усиливает ощущение невесомости.',
+    visualNoteEn: 'A small figure in warm orange tones seems suspended in the air. Lines extending in different directions and bent limbs suggest movement, while the open paper enhances the sense of weightlessness.',
+  },
+  'YP-031': {
+    motifs: ['figure', 'space', 'colour-line'],
+    visualNoteRu: 'На светлом листе едва намеченный вертикальный силуэт противопоставлен насыщенному красноватому пятну в верхней части. Тонкие линии вокруг фигуры и обширные свободные поля создают впечатление незавершённого жеста.',
+    visualNoteEn: 'On a pale sheet, a faint upright silhouette contrasts with a saturated reddish mark in the upper area. Fine lines around the figure and broad open margins suggest an unfinished gesture.',
   },
   'YP-034': {
     motifs: ['figure', 'fantasy'],
