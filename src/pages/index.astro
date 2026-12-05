@@ -93,19 +93,20 @@ import { artworks, featuredArtworks, displayTitle } from '../data/artworks';
                         <span class="lang-en">Private Collection</span>
                     </span>
                     
-                    <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight text-neutral-100">
-                        <span class="lang-ru">Оригинальная графика <br/>и эстампы</span>
-                        <span class="lang-en">Original Graphics <br/>& Prints</span>
+                    <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl leading-[0.95] text-neutral-100">
+                        <span class="lang-ru">Юрий <br/>Подолин</span>
+                        <span class="lang-en">Yuri <br/>Podolin</span>
                     </h1>
                     
+                    <p class="font-serif text-2xl md:text-3xl text-neutral-300 leading-snug"><span class="lang-ru">Графика и искусство линии</span><span class="lang-en">Graphics and the art of line</span></p>
                     <p class="text-sm md:text-base text-neutral-400 font-light leading-relaxed max-w-md">
-                        <span class="lang-ru">Коллекция камерных работ классика белорусского искусства Юрия Подолина. Сангина, монотипия, цветная литография.</span>
-                        <span class="lang-en">Collection of studio works by the classic of Belarusian art Yuri Podolin. Sanguine, monotype, color lithography.</span>
+                        <span class="lang-ru">Цифровое собрание произведений из частной коллекции. Знакомство с художественным миром автора через линию, форму и цвет.</span>
+                        <span class="lang-en">A digital archive of works from a private collection. An introduction to the artist’s visual world through line, form and colour.</span>
                     </p>
                     
                     <div class="pt-4">
                         <a href="#gallery" class="inline-block border border-neutral-600 text-neutral-100 px-8 py-3 text-xs font-medium tracking-[0.2em] uppercase hover:bg-neutral-800 transition-all duration-300 rounded-md">
-                            <span class="lang-ru">Увидеть коллекцию</span>
+                            <span class="lang-ru">Смотреть коллекцию</span>
                             <span class="lang-en">Explore Collection</span>
                         </a>
                     </div>
@@ -117,19 +118,17 @@ import { artworks, featuredArtworks, displayTitle } from '../data/artworks';
         <section id="about" class="py-32 px-6 bg-[#0d0d0d] border-b border-neutral-900">
             <div class="max-w-3xl mx-auto">
                 <h2 class="font-serif text-4xl mb-12 text-center text-neutral-100">
-                    <span class="lang-ru">О мастере</span>
+                    <span class="lang-ru">О художнике</span>
                     <span class="lang-en">About the Artist</span>
                 </h2>
-                <div class="space-y-6 text-base md:text-lg text-neutral-400 font-light leading-relaxed text-justify">
+                <div class="space-y-6 text-base md:text-lg text-neutral-400 font-light leading-relaxed text-left">
                     <div class="lang-ru space-y-6">
-                        <p>Юрий Подолин — знаковое имя в искусстве Беларуси, мастер, чье творчество объединяет строгую академическую школу и глубокий символизм. Его художественный язык отличается безупречным владением линией, тонким пониманием формы и деликатной работой со сложными фактурами.</p>
-                        <p>Представленная коллекция — это уникальный архив камерной и тиражной графики автора, созданный в начале 2000-х годов. В собрание вошли оригинальные фигуративные наброски сангиной, экспериментальные монотипии и многоцветная печатная графика.</p>
-                        <p>Эти работы демонстрируют зрелый авторский стиль и академическую глубину. Сегодня камерная графика такого уровня становится утонченным акцентом для современных архитектурных пространств, добавляя интерьерам подлинную художественную ценность.</p>
+                        <p>В этом собрании представлены графические произведения Юрия Подолина. Среди них — фигуративные композиции, фантастические образы и работы, в которых особое значение приобретают линия, цвет и фактура бумаги.</p>
+                        <p>Цифровой архив создаётся для сохранения и изучения этих произведений. Сведения о жизни художника, датах создания и техниках отдельных работ будут дополняться по мере их подтверждения.</p>
                     </div>
                     <div class="lang-en space-y-6">
-                        <p>Yuri Podolin is a landmark name in Belarusian art, a master whose work combines a rigorous academic school with deep symbolism. His artistic language is distinguished by a flawless mastery of line, a subtle understanding of form, and delicate work with complex textures.</p>
-                        <p>The presented collection is a unique archive of the author's studio and print graphics, created in the early 2000s. The collection includes original figurative sketches in sanguine, experimental monotypes, and multicolored printed graphics.</p>
-                        <p>These works demonstrate a mature signature style and academic depth. Today, studio graphics of this caliber become a sophisticated accent for modern architectural spaces, adding genuine artistic value to interiors.</p>
+                        <p>This collection presents graphic works by Yuri Podolin, including figurative compositions, imaginative subjects and works in which line, colour and the texture of paper take on particular significance.</p>
+                        <p>The digital archive is intended to preserve and study these works. Information about the artist’s life, dates and individual techniques will be added as it is verified.</p>
                     </div>
                 </div>
             </div>
@@ -282,7 +281,7 @@ import { artworks, featuredArtworks, displayTitle } from '../data/artworks';
         let currentSlideIndex = 0;
 
         function runHeroSlider() {
-            if (slides.length <= 1) return;
+            if (slides.length <= 1 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             
             setInterval(() => {
                 const previousSlide = slides[currentSlideIndex];
@@ -294,7 +293,7 @@ import { artworks, featuredArtworks, displayTitle } from '../data/artworks';
 
                 nextSlide.classList.remove('opacity-0', '-z-10');
                 nextSlide.classList.add('opacity-100', 'z-0');
-            }, 5000);
+            }, 8000);
         }
         
         runHeroSlider();
