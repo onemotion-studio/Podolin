@@ -1,16 +1,6 @@
 ---
 import '../styles/global.css';
-
-// Автоматически генерируем массив из 51 работы (теперь для JPG)
-const artworks = Array.from({ length: 51 }, (_, index) => {
-  const num = String(index + 1).padStart(3, '0');
-  return {
-    id: `YP-${num}`,
-    image: `/art/yp-${num}.jpg`
-  };
-});
-
-// Теперь для слайдера на первом экране используем ВЕСЬ массив artworks
+import { artworks, featuredArtworks } from '../data/artworks';
 ---
 
 <html lang="ru" data-lang="ru">
@@ -38,7 +28,7 @@ const artworks = Array.from({ length: 51 }, (_, index) => {
                         <span class="lang-ru">Галерея</span>
                         <span class="lang-en">Gallery</span>
                     </a>
-                    <a href="#about" class="reveal hover:text-neutral-100 transition-colors">
+                    <a href="#about" class="hover:text-neutral-100 transition-colors">
                         <span class="lang-ru">О художнике</span>
                         <span class="lang-en">About</span>
                     </a>
@@ -47,6 +37,25 @@ const artworks = Array.from({ length: 51 }, (_, index) => {
                         <span class="lang-en">Contacts</span>
                     </a>
                 </nav>
+
+                <!-- Компактная навигация на мобильных устройствах -->
+                <details class="relative md:hidden">
+                    <summary class="list-none cursor-pointer px-3 py-2 text-sm text-neutral-300 border border-neutral-800 rounded" aria-label="Меню / Menu">
+                        <span class="lang-ru">Меню</span>
+                        <span class="lang-en">Menu</span>
+                    </summary>
+                    <nav class="absolute top-full right-0 mt-2 w-44 flex flex-col gap-1 bg-neutral-900 border border-neutral-800 p-2 rounded shadow-xl">
+                        <a class="px-3 py-2 text-sm hover:bg-neutral-800 rounded" href="#gallery">
+                            <span class="lang-ru">Галерея</span><span class="lang-en">Gallery</span>
+                        </a>
+                        <a class="px-3 py-2 text-sm hover:bg-neutral-800 rounded" href="#about">
+                            <span class="lang-ru">О художнике</span><span class="lang-en">About</span>
+                        </a>
+                        <a class="px-3 py-2 text-sm hover:bg-neutral-800 rounded" href="#contacts">
+                            <span class="lang-ru">Контакты</span><span class="lang-en">Contacts</span>
+                        </a>
+                    </nav>
+                </details>
 
                 <!-- Переключатель языков -->
                 <div class="flex gap-2 text-xs font-medium border border-neutral-800 p-1 rounded bg-neutral-900/50">
@@ -59,19 +68,19 @@ const artworks = Array.from({ length: 51 }, (_, index) => {
 
     <main>
         <!-- Первый экран с разделенным слайдером (Hero Split) -->
-        <!-- Первый экран с разделенным слайдером (Hero Split) -->
         <section class="relative min-h-[90vh] md:h-screen flex flex-col md:flex-row bg-[#0a0a0a] pt-20 overflow-hidden">
             
             <!-- Слайдер (на мобилке сверху, на десктопе слева) -->
             <div class="relative bg-[#0d0d0d] h-[50vh] md:h-full md:w-1/2 overflow-hidden z-10">
                 <div class="absolute inset-0 bg-radial from-neutral-900/40 to-transparent pointer-events-none z-10"></div>
                 
-                {artworks.map((art, index) => (
+                {featuredArtworks.map((art, index) => (
                     <img 
                         src={art.image} 
-                        alt={`Yuri Podolin masterpiece ${art.id}`} 
-                        class={`hero-slide absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ease-in-out ${index === 0 ? 'opacity-100 z-0' : 'opacity-0 -z-10'}`}
-                        loading={index < 3 ? "eager" : "lazy"}
+                        alt={`Юрий Подолин — произведение ${art.id}`} 
+                        class={`hero-slide absolute inset-0 w-full h-full object-contain object-center transition-opacity duration-1000 ease-in-out ${index === 0 ? 'opacity-100 z-0' : 'opacity-0 -z-10'}`}
+                        loading={index === 0 ? "eager" : "lazy"}
+                        decoding="async"
                     />
                 ))}
             </div>
@@ -135,7 +144,8 @@ const artworks = Array.from({ length: 51 }, (_, index) => {
                         <span class="lang-en">Collection</span>
                     </h2>
                     <div class="text-sm text-neutral-500 font-mono">
-                        <span>Coll. №01-51</span>
+                        <span class="lang-ru">{artworks.length} произведений</span>
+                        <span class="lang-en">{artworks.length} artworks</span>
                     </div>
                 </div>
 
@@ -144,30 +154,31 @@ const artworks = Array.from({ length: 51 }, (_, index) => {
                     {artworks.map((art, index) => (
                         <div 
                             class="reveal art-item group relative block overflow-hidden bg-neutral-900 break-inside-avoid border border-neutral-900/60 rounded-sm cursor-pointer"
+                            role="button"
+                            tabindex="0"
+                            aria-label={`Открыть произведение ${art.id} / View artwork ${art.id}`}
                             data-index={index}
                             data-src={art.image}
                             data-id={art.id}
                         >
                             <img 
                                 src={art.image} 
-                                alt={`Yuri Podolin - ${art.id}`} 
-                                class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                                alt={`Юрий Подолин — произведение ${art.id}`} 
+                                class="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-[1.02]"
                                 loading="lazy"
+                                decoding="async"
                             />
                             
                             <!-- Оверлей при наведении -->
                             <div class="absolute inset-0 bg-gradient-to-t from-[#050505]/95 via-[#050505]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-neutral-200 pointer-events-none">
                                 <span class="text-xs font-mono tracking-widest text-neutral-400 mb-1">{art.id}</span>
                                 <h3 class="font-serif text-xl text-neutral-100 mb-2 drop-shadow-md">
-                                    <span class="lang-ru">Оригинальная графика</span>
-                                    <span class="lang-en">Original Artwork</span>
+                                    <span class="lang-ru">Работа из коллекции</span>
+                                    <span class="lang-en">Collection artwork</span>
                                 </h3>
-                                <div class="flex justify-between items-center text-xs font-light text-neutral-400 border-t border-neutral-800 pt-3 mt-2">
-                                    <span>
-                                        <span class="lang-ru">Бумага</span>
-                                        <span class="lang-en">Paper</span>
-                                    </span>
-                                    <span>2000s</span>
+                                <div class="text-xs font-light text-neutral-400 border-t border-neutral-800 pt-3 mt-2">
+                                    <span class="lang-ru">Сведения о работе уточняются</span>
+                                    <span class="lang-en">Catalogue details being verified</span>
                                 </div>
                             </div>
                         </div>
@@ -201,7 +212,7 @@ const artworks = Array.from({ length: 51 }, (_, index) => {
     </main>
 
     <!-- Компонент Lightbox -->
-    <div id="lightbox" class="fixed inset-0 z-50 bg-[#050505]/98 opacity-0 pointer-events-none transition-opacity duration-300 flex flex-col justify-between p-4 md:p-8">
+    <div id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Просмотр произведения / Artwork viewer" inert class="fixed inset-0 z-50 bg-[#050505]/98 opacity-0 pointer-events-none transition-opacity duration-300 flex flex-col justify-between p-4 md:p-8">
         <div class="absolute inset-0 cursor-zoom-out" id="lightbox-bg"></div>
         <div class="relative z-10 flex flex-col justify-between h-full w-full">
             <div class="flex justify-between items-center w-full max-w-7xl mx-auto h-16 px-4">
@@ -213,9 +224,9 @@ const artworks = Array.from({ length: 51 }, (_, index) => {
             </div>
 
             <div class="relative flex items-center justify-center flex-1 max-w-5xl w-full mx-auto my-4 px-4 md:px-12">
-                <button id="lightbox-prev" class="absolute left-0 lg:-left-12 z-20 p-4 text-neutral-500 hover:text-white transition-colors text-3xl font-light select-none hidden md:block cursor-pointer">←</button>
+                <button id="lightbox-prev" aria-label="Предыдущая работа / Previous artwork" class="absolute left-0 lg:-left-12 z-20 p-4 text-neutral-500 hover:text-white transition-colors text-3xl font-light select-none hidden md:block cursor-pointer">←</button>
                 <img id="lightbox-img" src="" alt="Large View" class="max-w-full max-h-[70vh] md:max-h-[75vh] object-contain select-none shadow-2xl border border-neutral-900/50 cursor-pointer" />
-                <button id="lightbox-next" class="absolute right-0 lg:-right-12 z-20 p-4 text-neutral-500 hover:text-white transition-colors text-3xl font-light select-none hidden md:block cursor-pointer">→</button>
+                <button id="lightbox-next" aria-label="Следующая работа / Next artwork" class="absolute right-0 lg:-right-12 z-20 p-4 text-neutral-500 hover:text-white transition-colors text-3xl font-light select-none hidden md:block cursor-pointer">→</button>
             </div>
 
             <div class="h-16 flex items-center justify-center text-xs text-neutral-500 font-mono">
@@ -233,6 +244,9 @@ const artworks = Array.from({ length: 51 }, (_, index) => {
 
         function setLang(lang) {
             html.setAttribute('data-lang', lang);
+            html.setAttribute('lang', lang);
+            btnRu?.setAttribute('aria-pressed', String(lang === 'ru'));
+            btnEn?.setAttribute('aria-pressed', String(lang === 'en'));
             if (lang === 'ru') {
                 btnRu.classList.add('lang-btn-active');
                 btnRu.classList.remove('text-neutral-500');
@@ -296,15 +310,21 @@ const artworks = Array.from({ length: 51 }, (_, index) => {
             if (lightboxId) lightboxId.textContent = id;
             if (lightboxCounter) lightboxCounter.textContent = `${currentIndex + 1} / ${artItems.length}`;
 
+            lightbox?.removeAttribute('inert');
+            lightbox?.setAttribute('aria-hidden', 'false');
             lightbox?.classList.remove('pointer-events-none', 'opacity-0');
             lightbox?.classList.add('opacity-100');
             document.body.style.overflow = 'hidden';
+            lightboxClose?.focus();
         }
 
         function closeLightbox() {
             lightbox?.classList.remove('opacity-100');
             lightbox?.classList.add('pointer-events-none', 'opacity-0');
+            lightbox?.setAttribute('inert', '');
+            lightbox?.setAttribute('aria-hidden', 'true');
             document.body.style.overflow = '';
+            artItems[currentIndex]?.focus();
             setTimeout(() => {
                 if (lightboxImg) lightboxImg.src = '';
             }, 300);
@@ -328,6 +348,12 @@ const artworks = Array.from({ length: 51 }, (_, index) => {
 
         artItems.forEach((item, index) => {
             item.addEventListener('click', () => openLightbox(index));
+            item.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openLightbox(index);
+                }
+            });
         });
 
         lightboxClose?.addEventListener('click', closeLightbox);
@@ -373,7 +399,11 @@ const artworks = Array.from({ length: 51 }, (_, index) => {
         transform: translateY(0) !important;
     }
 
-    img { image-rendering: -webkit-optimize-contrast; image-rendering: quality; }
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .reveal { transition: none; transform: none; }
+        .hero-slide { transition: none; }
+    }
     html[data-lang="ru"] .lang-en { display: none !important; }
     html[data-lang="en"] .lang-ru { display: none !important; }
     .lang-btn-active { background-color: #262626; color: #f5f5f5 !important; }
