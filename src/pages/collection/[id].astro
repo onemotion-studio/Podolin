@@ -16,9 +16,22 @@ const prev = artworks[(index - 1 + artworks.length) % artworks.length];
 const next = artworks[(index + 1) % artworks.length];
 const titleRu = displayTitle(art, 'ru');
 const titleEn = displayTitle(art, 'en');
-const details = [
-  { labelRu: 'Композиция', labelEn: 'Composition', pos: '25% 35%' },
-  { labelRu: 'Фрагмент', labelEn: 'Detail', pos: '75% 30%' },
+// Coordinates are in the original photograph's pixels, not in generated images.
+type DetailCrop = { labelRu: string; labelEn: string; box: [number, number, number, number] };
+const curatedDetails: Record<string, { width: number; height: number; crops: DetailCrop[] }> = {
+  'YP-034': {
+    width: 4096, height: 2731,
+    crops: [
+      { labelRu: 'Крылатая фигура', labelEn: 'Winged figure', box: [1280, 800, 1320, 1300] },
+      { labelRu: 'Рельефный знак на бумаге', labelEn: 'Embossed mark on the paper', box: [1210, 1710, 500, 485] },
+      { labelRu: 'Подпись и красная отметка', labelEn: 'Signature and red mark', box: [1870, 1810, 1080, 410] },
+    ],
+  },
+};
+const curated = curatedDetails[art.id];
+const overviewDetails = [
+  { labelRu: 'Левая часть', labelEn: 'Left area', pos: '25% 35%' },
+  { labelRu: 'Правая часть', labelEn: 'Right area', pos: '75% 30%' },
   { labelRu: 'Нижняя часть', labelEn: 'Lower area', pos: '50% 85%' },
 ];
 ---
@@ -48,14 +61,14 @@ const details = [
         </a>
         <div class="flex gap-1 border border-neutral-800 p-1 rounded" aria-label="Language">
           <button type="button" id="btn-ru" aria-pressed="true" class="px-2 py-1 text-xs lang-btn-active rounded">RU</button>
-          <button type="button" id="btn-en" aria-pressed="false" class="px-2 py-1 text-xs text-neutral-500 rounded">EN</button>
+          <button type="button" id="btn-en" aria-pressed="false" class="px-2 py-1 text-xs text-neutral-400 rounded">EN</button>
         </div>
       </div>
     </div>
   </header>
 
   <main class="max-w-7xl mx-auto px-5 md:px-8 py-8 md:py-12">
-    <nav class="text-xs tracking-wider uppercase text-neutral-500 mb-8" aria-label="Breadcrumb">
+    <nav class="text-xs tracking-wider uppercase text-neutral-400 mb-8" aria-label="Breadcrumb">
       <a href="/collection/" class="hover:text-neutral-200"><span class="lang-ru">Коллекция</span><span class="lang-en">Collection</span></a>
       <span aria-hidden="true"> / </span>
       <span>{art.id}</span>
@@ -69,9 +82,9 @@ const details = [
                draggable="false" loading="eager" decoding="async"/>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_10rem] items-start gap-x-4 gap-y-3 pt-3">
-          <p class="text-xs text-neutral-500 max-w-lg min-w-0 leading-relaxed">
-            <span class="lang-ru">Исходная фотография, без генеративных изменений. Авторское паспарту, если присутствует, сохранено.</span>
-            <span class="lang-en">Original photograph, without generative changes. The artist's passepartout is preserved when present.</span>
+          <p class="text-xs text-neutral-400 max-w-lg min-w-0 leading-relaxed">
+            <span class="lang-ru">Фотография оригинала. Паспарту сохранено в кадре, если присутствует.</span>
+            <span class="lang-en">Photograph of the original. The mount is retained in the image where present.</span>
           </p>
           <div class="flex flex-col items-end gap-2 w-40 justify-self-end">
             <button id="zoom-toggle" type="button" aria-pressed="false" aria-controls="image-viewport" class="w-full whitespace-nowrap border border-neutral-700 rounded px-4 py-2 text-sm text-neutral-300 hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
@@ -80,7 +93,7 @@ const details = [
               <span class="lang-ru zoom-out">Уменьшить</span>
               <span class="lang-en zoom-out">Zoom out</span>
             </button>
-            <p id="zoom-hint" hidden class="text-xs text-neutral-500 text-right w-full">
+            <p id="zoom-hint" hidden class="text-xs text-neutral-400 text-right w-full">
               <span class="lang-ru">Перетаскивайте изображение для просмотра деталей</span>
               <span class="lang-en">Drag the image to explore details</span>
             </p>
@@ -89,43 +102,43 @@ const details = [
       </section>
 
       <section class="lg:pt-4">
-        <div class="text-xs font-mono tracking-widest text-neutral-500 mb-4">{art.id} / {String(index + 1).padStart(2, '0')}—{artworks.length}</div>
+        <div class="text-xs font-mono tracking-widest text-neutral-400 mb-4">{art.id} / {String(index + 1).padStart(2, '0')}—{artworks.length}</div>
         <h1 class="font-serif text-4xl md:text-5xl leading-tight mb-3">
           <span class="lang-ru">{titleRu}</span><span class="lang-en">{titleEn}</span>
         </h1>
         {art.proposedTitleRu ? (
-          <p class="text-sm text-neutral-500 mb-8">
-            <span class="lang-ru">Предложенное составителями название, не авторское</span>
-            <span class="lang-en">Descriptive title assigned by the collection editors, not the artist</span>
+          <p class="text-sm text-neutral-400 mb-8">
+            <span class="lang-ru">Редакционное название · Авторское название не установлено</span>
+            <span class="lang-en">Editorial title · Original title not established</span>
           </p>
         ) : (
-          <p class="text-sm text-neutral-500 mb-8">
-            <span class="lang-ru">Название предстоит определить</span>
-            <span class="lang-en">Title to be determined</span>
+          <p class="text-sm text-neutral-400 mb-8">
+            <span class="lang-ru">Авторское название не установлено</span>
+            <span class="lang-en">Original title not established</span>
           </p>
         )}
 
         <dl class="border-t border-neutral-800 divide-y divide-neutral-800/80 text-sm">
           <div class="py-4 flex gap-4 justify-between">
-            <dt class="text-neutral-500"><span class="lang-ru">Автор</span><span class="lang-en">Artist</span></dt>
+            <dt class="text-neutral-400"><span class="lang-ru">Автор</span><span class="lang-en">Artist</span></dt>
             <dd class="text-right"><span class="lang-ru">Юрий Подолин</span><span class="lang-en">Yuri Podolin</span></dd>
           </div>
           <div class="py-4 flex gap-4 justify-between">
-            <dt class="text-neutral-500"><span class="lang-ru">Дата создания</span><span class="lang-en">Date</span></dt>
+            <dt class="text-neutral-400"><span class="lang-ru">Дата создания</span><span class="lang-en">Date</span></dt>
             <dd class="text-right">{art.year ?? <span><span class="lang-ru">Не установлена</span><span class="lang-en">Unknown</span></span>}</dd>
           </div>
           <div class="py-4 flex gap-4 justify-between">
-            <dt class="text-neutral-500"><span class="lang-ru">Техника</span><span class="lang-en">Technique</span></dt>
+            <dt class="text-neutral-400"><span class="lang-ru">Техника</span><span class="lang-en">Technique</span></dt>
             <dd class="text-right max-w-[65%]">
               {art.mediumRu ? <><span class="lang-ru">{art.mediumRu}</span><span class="lang-en">{art.mediumEn}</span></> :
                 <><span class="lang-ru">Не установлена</span><span class="lang-en">Unknown</span></>}
             </dd>
           </div>
           <div class="py-4 flex gap-4 justify-between">
-            <dt class="text-neutral-500"><span class="lang-ru">Размеры</span><span class="lang-en">Dimensions</span></dt>
+            <dt class="text-neutral-400"><span class="lang-ru">Размеры</span><span class="lang-en">Dimensions</span></dt>
             <dd class="text-right">{art.paperHeightCm && art.paperWidthCm
               ? `${art.paperHeightCm} × ${art.paperWidthCm} см`
-              : <><span class="lang-ru">Будут измерены позже</span><span class="lang-en">To be measured</span></>}</dd>
+              : <><span class="lang-ru">Не установлены</span><span class="lang-en">Not established</span></>}</dd>
           </div>
         </dl>
 
@@ -160,26 +173,44 @@ const details = [
 
     <section class="mt-20 border-t border-neutral-800 pt-10">
       <h2 class="font-serif text-3xl mb-3"><span class="lang-ru">Фрагменты произведения</span><span class="lang-en">Artwork details</span></h2>
-      <p class="text-sm text-neutral-500 mb-8 max-w-2xl leading-relaxed">
-        <span class="lang-ru">Пробные крупные планы, полученные увеличением исходной фотографии. Это не генерация новых деталей; качество ограничено исходным файлом.</span>
-        <span class="lang-en">Experimental detail views enlarged from the original photograph. No details were generated; quality is limited by the source image.</span>
+      <p class="text-sm text-neutral-400 mb-8 max-w-2xl leading-relaxed">
+        <span class="lang-ru">Увеличенные фрагменты фотографии оригинала.</span>
+        <span class="lang-en">Enlarged details from the photograph of the original.</span>
       </p>
-      <div class="grid sm:grid-cols-3 gap-5">
-        {details.map((detail) => (
-          <figure>
-            <div class="aspect-square bg-[#151515] border border-neutral-800 overflow-hidden"
-              style={`background-image:url('${art.image}');background-size:230% auto;background-position:${detail.pos};background-repeat:no-repeat`}>
-            </div>
-            <figcaption class="text-xs text-neutral-500 mt-2">
-              <span class="lang-ru">{detail.labelRu}</span><span class="lang-en">{detail.labelEn}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
+      {curated ? (
+        <div class="grid sm:grid-cols-3 gap-5 items-start">
+          {curated.crops.map(detail => (
+            <figure>
+              <svg class="block w-full h-auto bg-[#151515] border border-neutral-800" viewBox={detail.box.join(' ')} role="img" aria-label={`${detail.labelRu} / ${detail.labelEn}`} style={`aspect-ratio:${detail.box[2]} / ${detail.box[3]}`}>
+                <image href={art.image} x="0" y="0" width={curated.width} height={curated.height} />
+              </svg>
+              <figcaption class="text-sm text-neutral-300 mt-3">
+                <span class="lang-ru">{detail.labelRu}</span><span class="lang-en">{detail.labelEn}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <>
+          <p class="text-xs text-neutral-400 mb-4"><span class="lang-ru">Обзорные кадры</span><span class="lang-en">Overview crops</span></p>
+          <div class="grid sm:grid-cols-3 gap-5">
+            {overviewDetails.map(detail => (
+              <figure>
+                <div class="aspect-square bg-[#151515] border border-neutral-800 overflow-hidden"
+                  style={`background-image:url('${art.image}');background-size:230% auto;background-position:${detail.pos};background-repeat:no-repeat`}>
+                </div>
+                <figcaption class="text-sm text-neutral-400 mt-3">
+                  <span class="lang-ru">{detail.labelRu}</span><span class="lang-en">{detail.labelEn}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </>
+      )}
     </section>
   </main>
 
-  <footer class="border-t border-neutral-800 mt-16 py-8 px-6 text-center text-xs text-neutral-500">
+  <footer class="border-t border-neutral-800 mt-16 py-8 px-6 text-center text-xs text-neutral-400">
     <span class="lang-ru">Частная коллекция произведений Юрия Подолина</span>
     <span class="lang-en">Private collection of works by Yuri Podolin</span>
   </footer>
@@ -196,8 +227,8 @@ const details = [
     en?.setAttribute('aria-pressed', String(lang === 'en'));
     ru?.classList.toggle('lang-btn-active', lang === 'ru');
     en?.classList.toggle('lang-btn-active', lang === 'en');
-    ru?.classList.toggle('text-neutral-500', lang !== 'ru');
-    en?.classList.toggle('text-neutral-500', lang !== 'en');
+    ru?.classList.toggle('text-neutral-400', lang !== 'ru');
+    en?.classList.toggle('text-neutral-400', lang !== 'en');
   }
   ru?.addEventListener('click', () => setLang('ru'));
   en?.addEventListener('click', () => setLang('en'));
