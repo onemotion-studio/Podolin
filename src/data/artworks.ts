@@ -29,31 +29,32 @@ type WorkingRecord = Omit<Artwork, 'id' | 'image'>;
  * after speaking with Yuri Podolin. No titles are attributed to the artist.
  */
 const workingRecords: Record<string, WorkingRecord> = {
+  // YP-001–005: expanded visual notes based on catalogue overview; details and inscriptions await full-size photo review.
   'YP-001': {
-    visualNoteRu: 'Две женские фигуры и стул в камерной композиции.',
-    visualNoteEn: 'Two female figures and a chair in an intimate composition.',
+    visualNoteRu: 'Фигуры и стул образуют компактную группу в левой части композиции. Светлые участки силуэтов выделяются на тёплом коричневом фоне, оставляя справа пространство для свободного движения графических линий.',
+    visualNoteEn: 'Figures and a chair form a compact group on the left of the composition. Light areas of the silhouettes stand out against a warm brown ground, leaving room on the right for the free movement of graphic lines.',
     techniqueHypothesisRu: 'Возможно печатная графика; требуется проверка оригинала и обозначений на полях.',
     techniqueHypothesisEn: 'Possibly a print; verification of the original and margin inscriptions is needed.',
   },
   'YP-002': {
-    visualNoteRu: 'Цветочная композиция с преобладанием тёплого оранжевого тона.',
-    visualNoteEn: 'Floral composition dominated by warm orange tones.',
+    visualNoteRu: 'Крупные оранжевые цветы заполняют почти всю поверхность листа. Повторение округлых форм и контраст тёплых лепестков с прохладным зеленоватым фоном создают живой ритм.',
+    visualNoteEn: 'Large orange flowers fill almost the entire sheet. Repeated rounded shapes and the contrast between warm petals and the cooler greenish ground create a lively rhythm.',
     techniqueHypothesisRu: 'Возможно цветная печатная графика; способ печати не подтверждён.',
     techniqueHypothesisEn: 'Possibly a colour print; exact process is unverified.',
   },
   'YP-003': {
-    visualNoteRu: 'Лёгкие линии и свободные графические штрихи.',
-    visualNoteEn: 'Light lines and freely placed graphic strokes.',
+    visualNoteRu: 'Едва различимые линии и небольшие тёплые пятна возникают на светлом листе. Свободные участки бумаги становятся важной частью композиции.',
+    visualNoteEn: 'Faint lines and small warm-toned marks emerge on a light sheet. Open areas of paper become an important part of the composition.',
   },
   'YP-004': {
-    visualNoteRu: 'Женская фигура в сжатой позе, выразительная штриховка.',
-    visualNoteEn: 'A female figure in a compact pose, with expressive hatching.',
+    visualNoteRu: 'Согнутая фигура выделяется светлым силуэтом на фоне плотной охристой штриховки. Контраст между свободными контурами тела и насыщенным фоном подчёркивает пластику позы.',
+    visualNoteEn: 'A bent figure stands out as a light silhouette against dense ochre hatching. The contrast between the free contours of the body and the richly worked ground emphasises the pose.',
     techniqueHypothesisRu: 'Напоминает работу сангиной; рисунок это или оттиск — пока неизвестно.',
     techniqueHypothesisEn: 'Resembles sanguine drawing; whether it is an original drawing or print remains unknown.',
   },
   'YP-005': {
-    visualNoteRu: 'Свободная композиция из линий холодного синего цвета.',
-    visualNoteEn: 'Freely composed lines in cool blue tones.',
+    visualNoteRu: 'Синие штрихи и пятна образуют свободную композицию. Плотные скопления линий чередуются с почти незатронутыми участками бумаги, создавая ощущение движения и глубины.',
+    visualNoteEn: 'Blue strokes and marks form a free composition. Dense clusters of lines alternate with almost untouched areas of paper, creating a sense of movement and depth.',
   },
   'YP-006': {
     visualNoteRu: 'Многофигурная композиция в тёплом тоне.',
