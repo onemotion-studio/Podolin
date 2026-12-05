@@ -105,7 +105,7 @@ import { artworks, featuredArtworks, displayTitle } from '../data/artworks';
                     </p>
                     
                     <div class="pt-4">
-                        <a href="#gallery" class="inline-block border border-neutral-600 text-neutral-100 px-8 py-3 text-xs font-medium tracking-[0.2em] uppercase hover:bg-neutral-800 transition-all duration-300 rounded-md">
+                        <a href="#exhibition" class="inline-block border border-neutral-600 text-neutral-100 px-8 py-3 text-xs font-medium tracking-[0.2em] uppercase hover:bg-neutral-800 transition-all duration-300 rounded-md">
                             <span class="lang-ru">Смотреть коллекцию</span>
                             <span class="lang-en">Explore Collection</span>
                         </a>
@@ -131,6 +131,40 @@ import { artworks, featuredArtworks, displayTitle } from '../data/artworks';
                         <p>The digital archive is intended to preserve and study these works. Information about the artist’s life, dates and individual techniques will be added as it is verified.</p>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- Curatorial introduction: editorial selection, not artist's series -->
+        <section id="exhibition" class="py-20 md:py-32 px-6 border-b border-neutral-900">
+            <div class="max-w-7xl mx-auto">
+                <div class="max-w-2xl mb-12 md:mb-20">
+                    <p class="text-xs uppercase tracking-[0.25em] text-neutral-400 mb-5"><span class="lang-ru">Избранные произведения</span><span class="lang-en">Selected works</span></p>
+                    <h2 class="font-serif text-4xl md:text-5xl text-neutral-100 mb-5"><span class="lang-ru">Линия, форма, цвет</span><span class="lang-en">Line, form, colour</span></h2>
+                    <p class="text-neutral-400 leading-relaxed"><span class="lang-ru">Три взгляда на коллекцию: свободная линия, пластика фигуры и ритм цветовой композиции.</span><span class="lang-en">Three perspectives on the collection: the free line, the human figure and the rhythm of colour.</span></p>
+                </div>
+                {[
+                    {id:'YP-005',ru:'Свобода линии',en:'Freedom of line',noteRu:'Синие линии образуют подвижное пространство, в котором взгляд может свободно выбирать свой путь.',noteEn:'Blue lines create a shifting space through which the eye can freely find its own path.'},
+                    {id:'YP-010',ru:'Пластика фигуры',en:'The human figure',noteRu:'Женский силуэт и небольшой букет: камерный образ, построенный на деликатности линий.',noteEn:'A female silhouette and a small bouquet: an intimate image shaped by delicate lines.'},
+                    {id:'YP-002',ru:'Ритм цвета',en:'The rhythm of colour',noteRu:'Тёплый оранжевый тон объединяет цветочную композицию и задаёт её визуальный ритм.',noteEn:'Warm orange tones unite the floral composition and establish its visual rhythm.'}
+                ].map((entry,index) => {
+                    const art = artworks.find(a => a.id === entry.id);
+                    if (!art) return null;
+                    return (
+                        <article class="grid md:grid-cols-12 gap-6 md:gap-12 items-center mb-16 md:mb-24">
+                            <a href={`/collection/${art.id.toLowerCase()}/`} class={`block md:col-span-8 ${index === 1 ? 'md:order-2' : ''}`}>
+                                <img src={art.image} alt={`Юрий Подолин — ${art.id}`} loading="lazy" decoding="async" class="w-full max-h-[72vh] object-contain bg-[#0d0d0d]" />
+                            </a>
+                            <div class="md:col-span-4">
+                                <p class="text-xs tracking-widest text-neutral-400 mb-4"><span class="lang-ru">{entry.ru}</span><span class="lang-en">{entry.en}</span></p>
+                                <h3 class="font-serif text-3xl md:text-4xl text-neutral-100 mb-4"><span class="lang-ru">{displayTitle(art,'ru')}</span><span class="lang-en">{displayTitle(art,'en')}</span></h3>
+                                <p class="text-sm text-neutral-400 leading-relaxed mb-6"><span class="lang-ru">{entry.noteRu}</span><span class="lang-en">{entry.noteEn}</span></p>
+                                <a class="text-sm text-neutral-300 underline underline-offset-4 hover:text-white" href={`/collection/${art.id.toLowerCase()}/`}><span class="lang-ru">О произведении →</span><span class="lang-en">Artwork details →</span></a>
+                            </div>
+                        </article>
+                    );
+                })}
+                <p class="text-xs text-neutral-400"><span class="lang-ru">Кураторский выбор составителей коллекции. Названия произведений — редакционные.</span><span class="lang-en">A selection by the collection editors. Artwork titles are editorial.</span></p>
+                <a href="#gallery" class="inline-block mt-8 border border-neutral-600 rounded-md px-8 py-3 text-xs tracking-widest uppercase hover:bg-neutral-800"><span class="lang-ru">Весь каталог →</span><span class="lang-en">Full catalogue →</span></a>
             </div>
         </section>
 
