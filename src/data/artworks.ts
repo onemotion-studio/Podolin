@@ -30,92 +30,119 @@ type WorkingRecord = Omit<Artwork, 'id' | 'image'>;
  */
 const workingRecords: Record<string, WorkingRecord> = {
   'YP-001': {
-    proposedTitleRu: 'У зеркала',
-    proposedTitleEn: 'By the Mirror',
     visualNoteRu: 'Две женские фигуры и стул в камерной композиции.',
     visualNoteEn: 'Two female figures and a chair in an intimate composition.',
     techniqueHypothesisRu: 'Возможно печатная графика; требуется проверка оригинала и обозначений на полях.',
     techniqueHypothesisEn: 'Possibly a print; verification of the original and margin inscriptions is needed.',
   },
   'YP-002': {
-    proposedTitleRu: 'Оранжевые цветы',
-    proposedTitleEn: 'Orange Flowers',
     visualNoteRu: 'Цветочная композиция с преобладанием тёплого оранжевого тона.',
     visualNoteEn: 'Floral composition dominated by warm orange tones.',
     techniqueHypothesisRu: 'Возможно цветная печатная графика; способ печати не подтверждён.',
     techniqueHypothesisEn: 'Possibly a colour print; exact process is unverified.',
   },
   'YP-003': {
-    proposedTitleRu: 'Женская фигура',
-    proposedTitleEn: 'Female Figure',
     visualNoteRu: 'Лёгкие линии и свободные графические штрихи.',
     visualNoteEn: 'Light lines and freely placed graphic strokes.',
   },
   'YP-004': {
-    proposedTitleRu: 'Сидящая фигура',
-    proposedTitleEn: 'Seated Figure',
     visualNoteRu: 'Женская фигура в сжатой позе, выразительная штриховка.',
     visualNoteEn: 'A female figure in a compact pose, with expressive hatching.',
     techniqueHypothesisRu: 'Напоминает работу сангиной; рисунок это или оттиск — пока неизвестно.',
     techniqueHypothesisEn: 'Resembles sanguine drawing; whether it is an original drawing or print remains unknown.',
   },
   'YP-005': {
-    proposedTitleRu: 'Фигуры в синем',
-    proposedTitleEn: 'Figures in Blue',
     visualNoteRu: 'Свободная композиция из линий холодного синего цвета.',
     visualNoteEn: 'Freely composed lines in cool blue tones.',
   },
   'YP-006': {
-    proposedTitleRu: 'Пять фигур',
-    proposedTitleEn: 'Five Figures',
     visualNoteRu: 'Многофигурная композиция в тёплом тоне.',
     visualNoteEn: 'A multi-figure composition in warm tones.',
   },
   'YP-007': {
-    proposedTitleRu: 'Фигуры и стул',
-    proposedTitleEn: 'Figures and a Chair',
     visualNoteRu: 'Вертикальная композиция с центральным изображением стула.',
     visualNoteEn: 'Vertical composition with a chair as its central motif.',
   },
   'YP-009': {
-    proposedTitleRu: 'Силуэт в движении',
-    proposedTitleEn: 'Figure in Motion',
     visualNoteRu: 'Небольшой фигуративный образ, выполненный тёплым тоном.',
     visualNoteEn: 'A small figurative motif in warm tones.',
   },
   'YP-010': {
-    proposedTitleRu: 'Девушка с цветами',
-    proposedTitleEn: 'Girl with Flowers',
     visualNoteRu: 'Нежный женский силуэт и небольшой букет.',
     visualNoteEn: 'A delicate female silhouette and a small bouquet.',
     techniqueHypothesisRu: 'Похоже на рисунок сангиной; подтверждение по оригиналу необходимо.',
     techniqueHypothesisEn: 'Looks similar to a sanguine drawing; confirmation from the original is needed.',
   },
   'YP-020': {
-    proposedTitleRu: 'Две фигуры',
-    proposedTitleEn: 'Two Figures',
     authorPassepartout: true,
   },
   'YP-030': {
-    proposedTitleRu: 'Крылатая фигура',
-    proposedTitleEn: 'Winged Figure',
     authorPassepartout: true,
   },
   'YP-040': {
-    proposedTitleRu: 'Ангел с букетом',
-    proposedTitleEn: 'Angel with a Bouquet',
     authorPassepartout: true,
   },
   'YP-050': {
-    proposedTitleRu: 'Почти невесомая',
-    proposedTitleEn: 'Almost Weightless',
     authorPassepartout: true,
   },
   'YP-051': {
-    proposedTitleRu: 'Тихий жест',
-    proposedTitleEn: 'Quiet Gesture',
     authorPassepartout: true,
   },
+};
+
+// Provisional editorial titles: NOT authored or approved by Yuri Podolin.
+// This map is the single source of truth for titles in both languages.
+const editorialTitles: Record<string, { ru: string; en: string }> = {
+  'YP-001': { ru: 'Между отражениями', en: 'Between Reflections' },
+  'YP-002': { ru: 'Ритм цветения', en: 'Rhythm of Bloom' },
+  'YP-003': { ru: 'Ускользающая линия', en: 'Elusive Line' },
+  'YP-004': { ru: 'Бумажный парус', en: 'Paper Sail' },
+  'YP-005': { ru: 'Синий разговор', en: 'A Conversation in Blue' },
+  'YP-006': { ru: 'В саду', en: 'In the Garden' },
+  'YP-007': { ru: 'Присутствие', en: 'Presence' },
+  'YP-009': { ru: 'Перед движением', en: 'Before Movement' },
+  'YP-010': { ru: 'Тихий букет', en: 'Quiet Bouquet' },
+  'YP-011': { ru: 'На расстоянии взгляда', en: 'A Glance Apart' },
+  'YP-012': { ru: 'Поворот', en: 'The Turn' },
+  'YP-013': { ru: 'В стороне', en: 'Apart' },
+  'YP-014': { ru: 'Глубина синего', en: 'Depth of Blue' },
+  'YP-015': { ru: 'Пятно света', en: 'A Patch of Light' },
+  'YP-016': { ru: 'Навстречу', en: 'Reaching Out' },
+  'YP-017': { ru: 'Охристый вечер', en: 'Ochre Evening' },
+  'YP-018': { ru: 'На нитях ветра', en: 'On Threads of Wind' },
+  'YP-019': { ru: 'Беспечный полёт', en: 'Carefree Flight' },
+  'YP-020': { ru: 'Разговор без слов', en: 'Wordless Conversation' },
+  'YP-021': { ru: 'По ту сторону стула', en: 'Beyond the Chair' },
+  'YP-022': { ru: 'В тишине', en: 'In Stillness' },
+  'YP-023': { ru: 'Сердце на ниточке', en: 'A Heart on a String' },
+  'YP-024': { ru: 'Минутное раздумье', en: 'A Moment of Thought' },
+  'YP-025': { ru: 'Укрытие', en: 'Shelter' },
+  'YP-026': { ru: 'Линия плеча', en: 'Line of the Shoulder' },
+  'YP-027': { ru: 'Невысказанное', en: 'Unspoken' },
+  'YP-028': { ru: 'Встречный жест', en: 'A Gesture Returned' },
+  'YP-029': { ru: 'Внутренний голос', en: 'Inner Voice' },
+  'YP-030': { ru: 'Вверх по ветру', en: 'Upwind' },
+  'YP-031': { ru: 'На полпути к полёту', en: 'Halfway to Flight' },
+  'YP-032': { ru: 'В тени сада', en: 'In the Garden Shade' },
+  'YP-033': { ru: 'Диагональ покоя', en: 'Diagonal of Rest' },
+  'YP-034': { ru: 'Нить полёта', en: 'Thread of Flight' },
+  'YP-035': { ru: 'Между двумя жестами', en: 'Between Two Gestures' },
+  'YP-036': { ru: 'Взгляд через плечо', en: 'Over the Shoulder' },
+  'YP-037': { ru: 'Пространство тела', en: 'Space of the Body' },
+  'YP-038': { ru: 'Пауза', en: 'Pause' },
+  'YP-039': { ru: 'Намеченный силуэт', en: 'Sketched Silhouette' },
+  'YP-040': { ru: 'Приношение', en: 'Offering' },
+  'YP-041': { ru: 'Два голоса', en: 'Two Voices' },
+  'YP-042': { ru: 'Бережно', en: 'With Care' },
+  'YP-043': { ru: 'Лицо в синеве', en: 'Face in Blue' },
+  'YP-044': { ru: 'Отражение в синем', en: 'Reflection in Blue' },
+  'YP-045': { ru: 'Купол над городом', en: 'Dome Above the City' },
+  'YP-046': { ru: 'Точка равновесия', en: 'Point of Balance' },
+  'YP-047': { ru: 'Пауза с веером', en: 'A Pause with a Fan' },
+  'YP-048': { ru: 'Линия покоя', en: 'Line of Repose' },
+  'YP-049': { ru: 'Склонившись', en: 'Leaning Forward' },
+  'YP-050': { ru: 'На границе видимого', en: 'At the Edge of Visibility' },
+  'YP-051': { ru: 'Тишина между линиями', en: 'Silence Between Lines' },
 };
 
 // YP-008 is intentionally EXCLUDED from the catalogue at the owner's request.
@@ -123,7 +150,7 @@ const workingRecords: Record<string, WorkingRecord> = {
 export const artworks: Artwork[] = Array.from({ length: 51 }, (_, index) => {
   const num = String(index + 1).padStart(3, '0');
   const id = `YP-${num}`;
-  return { id, image: `/art/yp-${num}.jpg`, ...workingRecords[id] };
+  return { id, image: `/art/yp-${num}.jpg`, ...workingRecords[id], proposedTitleRu: editorialTitles[id]?.ru, proposedTitleEn: editorialTitles[id]?.en };
 }).filter((art) => art.id !== 'YP-008');
 
 const featuredIds = ['YP-001', 'YP-002', 'YP-005', 'YP-006', 'YP-007'];
