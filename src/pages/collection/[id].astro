@@ -40,9 +40,9 @@ const details = [
 <body class="bg-[#0a0a0a] text-neutral-200 font-sans min-h-screen">
   <header class="border-b border-neutral-800/80 bg-[#0a0a0a]/95">
     <div class="max-w-7xl mx-auto px-5 md:px-8 min-h-20 flex flex-wrap gap-3 justify-between items-center py-4">
-      <a href="/#gallery" class="font-serif text-2xl tracking-wide hover:text-white">Y. Podolin</a>
+      <a href="/" class="font-serif text-2xl tracking-wide hover:text-white">Y. Podolin</a>
       <div class="flex gap-4 items-center">
-        <a href="/#gallery" class="text-sm text-neutral-400 hover:text-white">
+        <a href="/collection/" class="text-sm text-neutral-400 hover:text-white">
           <span class="lang-ru">← Коллекция</span>
           <span class="lang-en">← Collection</span>
         </a>
@@ -56,7 +56,7 @@ const details = [
 
   <main class="max-w-7xl mx-auto px-5 md:px-8 py-8 md:py-12">
     <nav class="text-xs tracking-wider uppercase text-neutral-500 mb-8" aria-label="Breadcrumb">
-      <a href="/#gallery" class="hover:text-neutral-200"><span class="lang-ru">Коллекция</span><span class="lang-en">Collection</span></a>
+      <a href="/collection/" class="hover:text-neutral-200"><span class="lang-ru">Коллекция</span><span class="lang-en">Collection</span></a>
       <span aria-hidden="true"> / </span>
       <span>{art.id}</span>
     </nav>
@@ -189,6 +189,7 @@ const details = [
   const en = document.getElementById('btn-en');
   const root = document.documentElement;
   function setLang(lang: 'ru' | 'en') {
+    try { localStorage.setItem('podolin-lang', lang); } catch {}
     root.lang = lang;
     root.dataset.lang = lang;
     ru?.setAttribute('aria-pressed', String(lang === 'ru'));
@@ -200,6 +201,7 @@ const details = [
   }
   ru?.addEventListener('click', () => setLang('ru'));
   en?.addEventListener('click', () => setLang('en'));
+  try { setLang(localStorage.getItem('podolin-lang') === 'en' ? 'en' : 'ru'); } catch { setLang('ru'); }
   const zoom = document.getElementById('zoom-toggle');
   const img = document.getElementById('artwork-image');
   const viewport = document.getElementById('image-viewport');
