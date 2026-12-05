@@ -19,6 +19,14 @@ const titleEn = displayTitle(art, 'en');
 // Coordinates are in the original photograph's pixels, not in generated images.
 type DetailCrop = { labelRu: string; labelEn: string; box: [number, number, number, number] };
 const curatedDetails: Record<string, { width: number; height: number; crops: DetailCrop[] }> = {
+  'YP-001': {
+    width: 3772, height: 2927,
+    crops: [
+      { labelRu: 'Две фигуры и стул', labelEn: 'Two figures and a chair', box: [460, 215, 1790, 2410] },
+      { labelRu: 'Графическая фактура фона', labelEn: 'Graphic texture of the background', box: [2015, 715, 1540, 1700] },
+      { labelRu: 'Нижний край листа и надписи', labelEn: 'Lower edge and inscriptions', box: [2015, 2585, 1690, 320] },
+    ],
+  },
   'YP-034': {
     width: 4096, height: 2731,
     crops: [
