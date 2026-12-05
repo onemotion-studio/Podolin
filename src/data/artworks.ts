@@ -196,12 +196,38 @@ const workingRecords: Record<string, WorkingRecord> = {
     visualNoteRu: 'На светлом листе едва намеченный вертикальный силуэт противопоставлен насыщенному красноватому пятну в верхней части. Тонкие линии вокруг фигуры и обширные свободные поля создают впечатление незавершённого жеста.',
     visualNoteEn: 'On a pale sheet, a faint upright silhouette contrasts with a saturated reddish mark in the upper area. Fine lines around the figure and broad open margins suggest an unfinished gesture.',
   },
+  // YP-032–033 and 035–037: provisional visual descriptions from the catalogue overview.
+  'YP-032': {
+    motifs: ['colour-line', 'space'],
+    visualNoteRu: 'В верхней половине вертикального листа сосредоточены приглушённые зеленоватые пятна. Ниже проступают округлые формы и тонкие, едва заметные линии. Переход от плотного цветового пятна к светлому пространству придаёт композиции глубину.',
+    visualNoteEn: 'Muted greenish patches are concentrated in the upper half of the vertical sheet. Rounded forms and barely visible lines emerge below. The transition from dense colour to pale open space lends the composition depth.',
+  },
+  'YP-033': {
+    motifs: ['colour-line', 'space'],
+    visualNoteRu: 'Тёплые красновато-оранжевые пятна и пересекающиеся линии образуют плотную группу в средней части горизонтального листа. По краям рисунок становится свободнее, оставляя светлые поля.',
+    visualNoteEn: 'Warm reddish-orange marks and intersecting lines form a dense cluster in the middle of the horizontal sheet. Towards the edges the drawing becomes looser, leaving pale margins.',
+  },
   'YP-034': {
     motifs: ['figure', 'fantasy'],
     visualNoteRu: 'Крылатая фигура, словно зависшая в воздухе, удерживает тонкую нить. Плотная штриховка центрального образа контрастирует с едва различимыми очертаниями окружающих фигур.',
     visualNoteEn: 'A winged figure, seemingly suspended in the air, holds a fine thread. The dense hatching of the central figure contrasts with the faint outlines of the surrounding forms.',
     // Research note (unverified): the red mark appears to be accompanied by characters resembling “05”.
     // Check the original and comparable inscriptions before interpreting or dating this work.
+  },
+  'YP-035': {
+    motifs: ['figure', 'space'],
+    visualNoteRu: 'Два вертикальных фигурных мотива, различающихся плотностью штриховки, объединены группой тёплых пятен в нижней части. Светлый промежуток между ними придаёт камерной сцене пространственный ритм.',
+    visualNoteEn: 'Two upright figurative motifs of differing density are linked by a group of warm marks in the lower area. The pale interval between them gives the intimate scene a spatial rhythm.',
+  },
+  'YP-036': {
+    motifs: ['figure', 'space', 'colour-line'],
+    visualNoteRu: 'Вертикальный фигурный мотив расположен правее центра светлого листа. Более насыщенные красноватые штрихи в верхней части силуэта перекликаются с отдельными охристыми пятнами слева, сохраняя асимметрию композиции.',
+    visualNoteEn: 'An upright figurative motif sits to the right of centre on a pale sheet. Richer reddish strokes in the upper part of the silhouette echo separate ochre marks on the left, maintaining the asymmetry of the composition.',
+  },
+  'YP-037': {
+    motifs: ['figure', 'colour-line', 'space'],
+    visualNoteRu: 'В насыщенном охристом поле различимы мягкие округлые очертания и более тёмные участки по краям. Плавные тональные переходы связывают центральную форму с окружающим пространством.',
+    visualNoteEn: 'Soft rounded contours and darker areas near the edges are discernible within a saturated ochre field. Gradual tonal transitions connect the central form to the surrounding space.',
   },
   'YP-040': {
     authorPassepartout: true,
