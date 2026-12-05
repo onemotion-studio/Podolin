@@ -79,6 +79,12 @@ const workingRecords: Record<string, WorkingRecord> = {
   'YP-030': {
     authorPassepartout: true,
   },
+  'YP-034': {
+    visualNoteRu: 'Крылатая фигура, словно зависшая в воздухе, удерживает тонкую нить. Плотная штриховка центрального образа контрастирует с едва различимыми очертаниями окружающих фигур.',
+    visualNoteEn: 'A winged figure, seemingly suspended in the air, holds a fine thread. The dense hatching of the central figure contrasts with the faint outlines of the surrounding forms.',
+    // Research note (unverified): the red mark appears to be accompanied by characters resembling “05”.
+    // Check the original and comparable inscriptions before interpreting or dating this work.
+  },
   'YP-040': {
     authorPassepartout: true,
   },
