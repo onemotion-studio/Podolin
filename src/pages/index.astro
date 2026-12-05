@@ -160,9 +160,6 @@ import { artworks, featuredArtworks, displayTitle } from '../data/artworks';
                     {artworks.map((art, index) => (
                         <div 
                             class="reveal art-item group relative block overflow-hidden bg-neutral-900 break-inside-avoid border border-neutral-900/60 rounded-sm cursor-pointer"
-                            role="button"
-                            tabindex="0"
-                            aria-label={`Открыть произведение ${art.id} / View artwork ${art.id}`}
                             data-index={index}
                             data-src={art.image}
                             data-id={art.id}
@@ -175,6 +172,7 @@ import { artworks, featuredArtworks, displayTitle } from '../data/artworks';
                                 decoding="async"
                             />
                             
+                            <button type="button" class="absolute inset-0 z-10 cursor-zoom-in" aria-label={`Открыть просмотр произведения ${art.id} / Open artwork viewer`}></button>
                             <a href={`/collection/${art.id.toLowerCase()}/`} 
                                 class="absolute z-20 top-3 right-3 bg-[#0a0a0a]/85 border border-neutral-700 rounded px-3 py-2 text-xs text-neutral-100 hover:bg-neutral-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                                 aria-label={`Открыть страницу произведения ${art.id} / Artwork details`}>
@@ -366,12 +364,7 @@ import { artworks, featuredArtworks, displayTitle } from '../data/artworks';
         artItems.forEach((item, index) => {
             item.querySelectorAll('a').forEach((link) => link.addEventListener('click', (event) => event.stopPropagation()));
             item.addEventListener('click', () => openLightbox(index));
-            item.addEventListener('keydown', (event) => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    openLightbox(index);
-                }
-            });
+
         });
 
         lightboxClose?.addEventListener('click', closeLightbox);
