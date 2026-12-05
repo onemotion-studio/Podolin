@@ -179,16 +179,20 @@ const overviewDetails = [
         <span class="lang-en">Enlarged details from the photograph of the original.</span>
       </p>
       {curated ? (
-        <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] gap-x-6 gap-y-6 items-start curated-detail-grid">
-          {curated.crops.map((detail, index) => (
-            <figure class={index === 0 ? 'sm:row-span-2 curated-primary' : 'curated-secondary'}>
-              <svg class="block w-full h-auto bg-[#151515] border border-neutral-800" viewBox={detail.box.join(' ')} role="img" aria-label={`${detail.labelRu} / ${detail.labelEn}`} style={`aspect-ratio:${detail.box[2]} / ${detail.box[3]}`}>
-                <image href={art.image} x="0" y="0" width={curated.width} height={curated.height} />
-              </svg>
-              <figcaption class="text-sm text-neutral-300 mt-3">
-                <span class="lang-ru">{detail.labelRu}</span><span class="lang-en">{detail.labelEn}</span>
-              </figcaption>
-            </figure>
+        <div class="curated-detail-grid">
+          {[curated.crops.slice(0, 1), curated.crops.slice(1)].map((group, groupIndex) => (
+            <div class={groupIndex === 0 ? 'curated-primary' : 'curated-secondary'}>
+              {group.map(detail => (
+                <figure>
+                  <svg class="block w-full h-auto bg-[#151515] border border-neutral-800" viewBox={detail.box.join(' ')} role="img" aria-label={`${detail.labelRu} / ${detail.labelEn}`} style={`aspect-ratio:${detail.box[2]} / ${detail.box[3]}`}>
+                    <image href={art.image} x="0" y="0" width={curated.width} height={curated.height} />
+                  </svg>
+                  <figcaption class="text-sm text-neutral-300 mt-3">
+                    <span class="lang-ru">{detail.labelRu}</span><span class="lang-en">{detail.labelEn}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           ))}
         </div>
       ) : (
@@ -315,12 +319,10 @@ const overviewDetails = [
   .font-serif { font-family: 'Cormorant Garamond', serif; }
   html[data-lang="ru"] .lang-en, html[data-lang="en"] .lang-ru { display: none !important; }
   .lang-btn-active { background:#262626;color:#f5f5f5 !important; }
-  .curated-detail-grid { max-width: 100%; }
-  @media (min-width: 640px) {
-    .curated-detail-grid { grid-template-rows: auto auto; align-items: start; }
-    .curated-primary { grid-column: 1; grid-row: 1 / span 2; }
-    .curated-secondary { grid-column: 2; }
-    .curated-secondary svg { max-width: 320px; }
+  .curated-detail-grid { display:grid; gap:24px; align-items:start; max-width:100%; }
+  .curated-primary, .curated-secondary { display:flex; flex-direction:column; gap:24px; min-width:0; }
+  @media (min-width:640px) {
+    .curated-detail-grid { grid-template-columns:minmax(0,1.3fr) minmax(0,320px); max-width:1024px; }
   }
   #artwork-image { transform-origin:center center; transition:transform 180ms ease-out; }
   #image-viewport.zoom-active #artwork-image { cursor:grab; touch-action:none; }
