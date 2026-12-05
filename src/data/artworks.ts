@@ -143,6 +143,32 @@ const workingRecords: Record<string, WorkingRecord> = {
     visualNoteRu: 'Красноватые фигурные мотивы и более плотные вертикальные линии образуют компактную группу на горизонтальном листе. Светлые поля отделяют эту небольшую сцену от краёв бумаги.',
     visualNoteEn: 'Reddish figurative motifs and denser vertical lines form a compact group on a horizontal sheet. Pale margins separate this small scene from the edges of the paper.',
   },
+  // YP-022–026: preliminary visual observations from the catalogue overview.
+  'YP-022': {
+    motifs: ['figure', 'space'],
+    visualNoteRu: 'Небольшое скопление красновато-коричневых штрихов в центре горизонтального листа постепенно растворяется в более лёгких линиях. Широкие светлые поля усиливают ощущение тишины и дистанции.',
+    visualNoteEn: 'A small cluster of reddish-brown strokes at the centre of the horizontal sheet gradually dissolves into lighter lines. Broad pale margins enhance the sense of stillness and distance.',
+  },
+  'YP-023': {
+    motifs: ['figure', 'space'],
+    visualNoteRu: 'На вертикальном светлом листе выделяется небольшой красноватый силуэт. Отдельное тёплое пятно выше и левее основного мотива создаёт дополнительный композиционный акцент.',
+    visualNoteEn: 'A small reddish silhouette stands out on the pale vertical sheet. A separate warm-toned mark above and to the left of the main motif creates a secondary compositional accent.',
+  },
+  'YP-024': {
+    motifs: ['figure', 'colour-line'],
+    visualNoteRu: 'Лёгкие красноватые контуры в верхней части листа сменяются более плотными группами штрихов внизу. Вертикальное движение линий связывает отдельные фигурные мотивы.',
+    visualNoteEn: 'Light reddish contours in the upper part of the sheet give way to denser clusters of strokes below. The vertical movement of the lines connects the individual figurative motifs.',
+  },
+  'YP-025': {
+    motifs: ['figure', 'colour-line', 'space'],
+    visualNoteRu: 'Светлый силуэт выделяется внутри насыщенного оранжево-охристого поля. Неровные границы цветового пятна и широкие поля бумаги подчёркивают контраст между фигурой и окружающим пространством.',
+    visualNoteEn: 'A pale silhouette stands out within a saturated orange-ochre field. The irregular edges of the coloured area and broad paper margins emphasise the contrast between the figure and the surrounding space.',
+  },
+  'YP-026': {
+    motifs: ['figure', 'colour-line'],
+    visualNoteRu: 'Сидящая фигура со склонённой головой намечена свободными красноватыми линиями. Более плотная штриховка волос и нижней части композиции противопоставлена лёгкому контуру плеча и корпуса.',
+    visualNoteEn: 'A seated figure with a bowed head is outlined in free reddish lines. Denser hatching in the hair and lower part of the composition contrasts with the delicate contours of the shoulder and torso.',
+  },
   'YP-030': {
     authorPassepartout: true,
   },
