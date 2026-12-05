@@ -24,9 +24,9 @@ import { artworks, featuredArtworks, displayTitle } from '../data/artworks';
             
             <div class="flex items-center gap-8">
                 <nav class="hidden md:flex gap-8 text-sm font-medium text-neutral-400">
-                    <a href="#gallery" class="hover:text-neutral-100 transition-colors">
-                        <span class="lang-ru">Галерея</span>
-                        <span class="lang-en">Gallery</span>
+                    <a href="/collection/" class="hover:text-neutral-100 transition-colors">
+                        <span class="lang-ru">Коллекция</span>
+                        <span class="lang-en">Collection</span>
                     </a>
                     <a href="#about" class="hover:text-neutral-100 transition-colors">
                         <span class="lang-ru">О художнике</span>
@@ -45,8 +45,8 @@ import { artworks, featuredArtworks, displayTitle } from '../data/artworks';
                         <span class="lang-en">Menu</span>
                     </summary>
                     <nav class="absolute top-full right-0 mt-2 w-44 flex flex-col gap-1 bg-neutral-900 border border-neutral-800 p-2 rounded shadow-xl">
-                        <a class="px-3 py-2 text-sm hover:bg-neutral-800 rounded" href="#gallery">
-                            <span class="lang-ru">Галерея</span><span class="lang-en">Gallery</span>
+                        <a class="px-3 py-2 text-sm hover:bg-neutral-800 rounded" href="/collection/">
+                            <span class="lang-ru">Коллекция</span><span class="lang-en">Collection</span>
                         </a>
                         <a class="px-3 py-2 text-sm hover:bg-neutral-800 rounded" href="#about">
                             <span class="lang-ru">О художнике</span><span class="lang-en">About</span>
@@ -164,71 +164,15 @@ import { artworks, featuredArtworks, displayTitle } from '../data/artworks';
                     );
                 })}
                 <p class="text-xs text-neutral-400"><span class="lang-ru">Кураторский выбор составителей коллекции. Названия произведений — редакционные.</span><span class="lang-en">A selection by the collection editors. Artwork titles are editorial.</span></p>
-                <a href="#gallery" class="inline-block mt-8 border border-neutral-600 rounded-md px-8 py-3 text-xs tracking-widest uppercase hover:bg-neutral-800"><span class="lang-ru">Весь каталог →</span><span class="lang-en">Full catalogue →</span></a>
+                <a href="/collection/" class="inline-block mt-8 border border-neutral-600 rounded-md px-8 py-3 text-xs tracking-widest uppercase hover:bg-neutral-800"><span class="lang-ru">Весь каталог →</span><span class="lang-en">Full catalogue →</span></a>
             </div>
         </section>
 
-        <!-- Блок Галереи -->
-        <section id="gallery" class="py-32 px-6 bg-[#0a0a0a]">
-            <div class="max-w-7xl mx-auto">
-                <div class="flex items-end justify-between mb-16 border-b border-neutral-900 pb-6">
-                    <div>
-                        <h2 class="font-serif text-4xl text-neutral-100 mb-3">
-                            <span class="lang-ru">Коллекция</span>
-                            <span class="lang-en">Collection</span>
-                        </h2>
-                        <p class="text-sm text-neutral-500 max-w-xl">
-                            <span class="lang-ru">У некоторых произведений указаны предварительные названия, предложенные составителями коллекции, а не художником.</span>
-                            <span class="lang-en">Some works have provisional descriptive titles proposed by the collection editors, not by the artist.</span>
-                        </p>
-                    </div>
-                    <div class="text-sm text-neutral-500 font-mono">
-                        <span class="lang-ru">{artworks.length} произведений</span>
-                        <span class="lang-en">{artworks.length} artworks</span>
-                    </div>
-                </div>
-
-                <!-- Masonry Сетка (также подтягивает JPG) -->
-                <div class="columns-1 sm:columns-2 md:columns-3 gap-8 space-y-8">
-                    {artworks.map((art, index) => (
-                        <div 
-                            class="reveal art-item group relative block overflow-hidden bg-neutral-900 break-inside-avoid border border-neutral-900/60 rounded-sm cursor-pointer"
-                            data-index={index}
-                            data-src={art.image}
-                            data-id={art.id}
-                        >
-                            <img 
-                                src={art.image} 
-                                alt={`Юрий Подолин — произведение ${art.id}`} 
-                                class="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-[1.02]"
-                                loading="lazy"
-                                decoding="async"
-                            />
-                            
-                            <button type="button" class="absolute inset-0 z-10 cursor-zoom-in" aria-label={`Открыть просмотр произведения ${art.id} / Open artwork viewer`}></button>
-                            <a href={`/collection/${art.id.toLowerCase()}/`} 
-                                class="absolute z-20 top-3 right-3 bg-[#0a0a0a]/85 border border-neutral-700 rounded px-3 py-2 text-xs text-neutral-100 hover:bg-neutral-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-                                aria-label={`Открыть страницу произведения ${art.id} / Artwork details`}>
-                                <span class="lang-ru">Подробнее ↗</span><span class="lang-en">Details ↗</span>
-                            </a>
-                            <!-- Оверлей при наведении -->
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#050505]/95 via-[#050505]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-neutral-200 pointer-events-none">
-                                <span class="text-xs font-mono tracking-widest text-neutral-400 mb-1">{art.id}</span>
-                                <h3 class="font-serif text-xl text-neutral-100 mb-2 drop-shadow-md">
-                                    <span class="lang-ru">{displayTitle(art, 'ru')}</span>
-                                    <span class="lang-en">{displayTitle(art, 'en')}</span>
-                                </h3>
-                                <div class="text-xs font-light text-neutral-400 border-t border-neutral-800 pt-3 mt-2">
-                                    <span class="lang-ru">Сведения о работе уточняются</span>
-                                    <span class="lang-en">Catalogue details being verified</span>
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
+        <section id="gallery" class="py-20 px-6 border-b border-neutral-900 text-center">
+            <h2 class="font-serif text-4xl mb-5"><span class="lang-ru">Полное собрание</span><span class="lang-en">Complete collection</span></h2>
+            <p class="text-neutral-400 mb-8"><span class="lang-ru">{artworks.length} произведений в цифровом каталоге.</span><span class="lang-en">{artworks.length} works in the digital catalogue.</span></p>
+            <a href="/collection/" class="inline-block border border-neutral-600 rounded-md px-8 py-3 text-xs tracking-widest uppercase hover:bg-neutral-800"><span class="lang-ru">Открыть каталог →</span><span class="lang-en">Explore catalogue →</span></a>
         </section>
-
         <!-- Блок Контактов -->
         <section id="contacts" class="reveal py-32 px-6 bg-[#0d0d0d] border-t border-neutral-900">
             <div class="max-w-3xl mx-auto text-center">
@@ -253,34 +197,6 @@ import { artworks, featuredArtworks, displayTitle } from '../data/artworks';
         </section>
     </main>
 
-    <!-- Компонент Lightbox -->
-    <div id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Просмотр произведения / Artwork viewer" inert class="fixed inset-0 z-50 bg-[#050505]/98 opacity-0 pointer-events-none transition-opacity duration-300 flex flex-col justify-between p-4 md:p-8">
-        <div class="absolute inset-0 cursor-zoom-out" id="lightbox-bg"></div>
-        <div class="relative z-10 flex flex-col justify-between h-full w-full">
-            <div class="flex justify-between items-center w-full max-w-7xl mx-auto h-16 px-4">
-                <span id="lightbox-id" class="font-mono text-sm tracking-widest text-neutral-400"></span>
-                <button id="lightbox-close" class="text-neutral-400 hover:text-white transition-colors text-xs tracking-widest uppercase p-2 cursor-pointer">
-                    <span class="lang-ru">Закрыть ✕</span>
-                    <span class="lang-en">Close ✕</span>
-                </button>
-            </div>
-
-            <div class="relative flex items-center justify-center flex-1 max-w-5xl w-full mx-auto my-4 px-4 md:px-12">
-                <button id="lightbox-prev" aria-label="Предыдущая работа / Previous artwork" class="absolute left-0 lg:-left-12 z-20 p-4 text-neutral-500 hover:text-white transition-colors text-3xl font-light select-none hidden md:block cursor-pointer">←</button>
-                <img id="lightbox-img" src="" alt="Large View" class="max-w-full max-h-[70vh] md:max-h-[75vh] object-contain select-none shadow-2xl border border-neutral-900/50 cursor-pointer" />
-                <button id="lightbox-next" aria-label="Следующая работа / Next artwork" class="absolute right-0 lg:-right-12 z-20 p-4 text-neutral-500 hover:text-white transition-colors text-3xl font-light select-none hidden md:block cursor-pointer">→</button>
-            </div>
-
-            <div class="min-h-16 flex flex-wrap items-center justify-center gap-6 text-xs text-neutral-500 font-mono">
-                <span id="lightbox-counter"></span>
-                <a id="lightbox-detail-link" href="/#gallery" class="px-3 py-2 border border-neutral-700 text-neutral-200 hover:bg-neutral-800 rounded">
-                    <span class="lang-ru">Страница произведения ↗</span>
-                    <span class="lang-en">Artwork details ↗</span>
-                </a>
-            </div>
-        </div>
-    </div>
-
     <!-- Скрипты -->
     <script>
         // --- 1. Языковая панель ---
@@ -288,26 +204,28 @@ import { artworks, featuredArtworks, displayTitle } from '../data/artworks';
         const btnEn = document.getElementById('btn-en');
         const html = document.documentElement;
 
-        function setLang(lang) {
+        function setLang(lang: 'ru' | 'en') {
+            try { localStorage.setItem('podolin-lang', lang); } catch {}
             html.setAttribute('data-lang', lang);
             html.setAttribute('lang', lang);
             btnRu?.setAttribute('aria-pressed', String(lang === 'ru'));
             btnEn?.setAttribute('aria-pressed', String(lang === 'en'));
             if (lang === 'ru') {
-                btnRu.classList.add('lang-btn-active');
-                btnRu.classList.remove('text-neutral-500');
-                btnEn.classList.remove('lang-btn-active');
-                btnEn.classList.add('text-neutral-500');
+                btnRu?.classList.add('lang-btn-active');
+                btnRu?.classList.remove('text-neutral-500');
+                btnEn?.classList.remove('lang-btn-active');
+                btnEn?.classList.add('text-neutral-500');
             } else {
-                btnEn.classList.add('lang-btn-active');
-                btnEn.classList.remove('text-neutral-500');
-                btnRu.classList.remove('lang-btn-active');
-                btnRu.classList.add('text-neutral-500');
+                btnEn?.classList.add('lang-btn-active');
+                btnEn?.classList.remove('text-neutral-500');
+                btnRu?.classList.remove('lang-btn-active');
+                btnRu?.classList.add('text-neutral-500');
             }
         }
 
-        btnRu.addEventListener('click', () => setLang('ru'));
-        btnEn.addEventListener('click', () => setLang('en'));
+        btnRu?.addEventListener('click', () => setLang('ru'));
+        btnEn?.addEventListener('click', () => setLang('en'));
+        try { setLang(localStorage.getItem('podolin-lang') === 'en' ? 'en' : 'ru'); } catch { setLang('ru'); }
 
 
         // --- 2. АВТОМАТИЧЕСКИЙ СЛАЙДЕР ОБЛОЖКИ (HERO) ---
@@ -331,88 +249,6 @@ import { artworks, featuredArtworks, displayTitle } from '../data/artworks';
         }
         
         runHeroSlider();
-
-
-        // --- 3. ЛОГИКА ГАЛЕРЕИ (LIGHTBOX) ---
-        const artItems = document.querySelectorAll('.art-item');
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-        const lightboxId = document.getElementById('lightbox-id');
-        const lightboxCounter = document.getElementById('lightbox-counter');
-        const lightboxDetailLink = document.getElementById('lightbox-detail-link');
-        const lightboxBg = document.getElementById('lightbox-bg');
-        const lightboxClose = document.getElementById('lightbox-close');
-        const lightboxPrev = document.getElementById('lightbox-prev');
-        const lightboxNext = document.getElementById('lightbox-next');
-
-        let currentIndex = 0;
-
-        function openLightbox(index) {
-            currentIndex = index;
-            const item = artItems[currentIndex];
-            const src = item.getAttribute('data-src') || '';
-            const id = item.getAttribute('data-id') || '';
-
-            if (lightboxImg) lightboxImg.src = src;
-            if (lightboxId) lightboxId.textContent = id;
-            if (lightboxCounter) lightboxCounter.textContent = `${currentIndex + 1} / ${artItems.length}`;
-            if (lightboxDetailLink) lightboxDetailLink.setAttribute('href', `/collection/${id.toLowerCase()}/`);
-
-            lightbox?.removeAttribute('inert');
-            lightbox?.setAttribute('aria-hidden', 'false');
-            lightbox?.classList.remove('pointer-events-none', 'opacity-0');
-            lightbox?.classList.add('opacity-100');
-            document.body.style.overflow = 'hidden';
-            lightboxClose?.focus();
-        }
-
-        function closeLightbox() {
-            lightbox?.classList.remove('opacity-100');
-            lightbox?.classList.add('pointer-events-none', 'opacity-0');
-            lightbox?.setAttribute('inert', '');
-            lightbox?.setAttribute('aria-hidden', 'true');
-            document.body.style.overflow = '';
-            artItems[currentIndex]?.focus();
-            setTimeout(() => {
-                if (lightboxImg) lightboxImg.src = '';
-            }, 300);
-        }
-
-        function showNext() {
-            if (currentIndex < artItems.length - 1) {
-                openLightbox(currentIndex + 1);
-            } else {
-                openLightbox(0);
-            }
-        }
-
-        function showPrev() {
-            if (currentIndex > 0) {
-                openLightbox(currentIndex - 1);
-            } else {
-                openLightbox(artItems.length - 1);
-            }
-        }
-
-        artItems.forEach((item, index) => {
-            item.querySelectorAll('a').forEach((link) => link.addEventListener('click', (event) => event.stopPropagation()));
-            item.addEventListener('click', () => openLightbox(index));
-
-        });
-
-        lightboxClose?.addEventListener('click', closeLightbox);
-        lightboxBg?.addEventListener('click', closeLightbox);
-        lightboxNext?.addEventListener('click', (e) => { e.stopPropagation(); showNext(); });
-        lightboxPrev?.addEventListener('click', (e) => { e.stopPropagation(); showPrev(); });
-        lightboxImg?.addEventListener('click', (e) => { e.stopPropagation(); showNext(); });
-
-        document.addEventListener('keydown', (e) => {
-            if (lightbox?.classList.contains('opacity-100')) {
-                if (e.key === 'Escape') closeLightbox();
-                if (e.key === 'ArrowRight') showNext();
-                if (e.key === 'ArrowLeft') showPrev();
-            }
-        });
 
 
         // --- ЛОГИКА ПОЯВЛЕНИЯ ПРИ СКРОЛЛЕ ---
