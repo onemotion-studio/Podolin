@@ -63,19 +63,28 @@ const details = [
 
     <div class="grid lg:grid-cols-[minmax(0,1.55fr)_minmax(280px,0.8fr)] gap-8 xl:gap-16 items-start">
       <section aria-label="Изображение произведения / Artwork reproduction">
-        <div id="image-viewport" class="bg-[#111] border border-neutral-800 overflow-auto flex items-center justify-center min-h-64 max-h-[76vh] rounded-sm">
+        <div id="image-viewport" class="relative bg-[#111] border border-neutral-800 overflow-hidden flex items-center justify-center min-h-64 max-h-[76vh] rounded-sm">
           <img id="artwork-image" src={art.image} alt={`Юрий Подолин — ${titleRu}, ${art.id}`}
-               class="block max-w-full max-h-[76vh] h-auto object-contain"
-               loading="eager" decoding="async"/>
+               class="block max-w-full max-h-[76vh] h-auto object-contain select-none"
+               draggable="false" loading="eager" decoding="async"/>
         </div>
         <div class="flex items-start sm:items-center justify-between gap-3 pt-3 flex-wrap">
           <p class="text-xs text-neutral-500 max-w-lg leading-relaxed">
             <span class="lang-ru">Исходная фотография, без генеративных изменений. Авторское паспарту, если присутствует, сохранено.</span>
             <span class="lang-en">Original photograph, without generative changes. The artist's passepartout is preserved when present.</span>
           </p>
-          <button id="zoom-toggle" type="button" aria-pressed="false" class="border border-neutral-700 rounded px-4 py-2 text-sm text-neutral-300 hover:bg-neutral-800">
-            <span class="lang-ru">Увеличить ×2</span><span class="lang-en">Zoom ×2</span>
-          </button>
+          <div class="flex flex-col items-end gap-2">
+            <button id="zoom-toggle" type="button" aria-pressed="false" aria-controls="image-viewport" class="border border-neutral-700 rounded px-4 py-2 text-sm text-neutral-300 hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+              <span class="lang-ru zoom-in">Увеличить ×2</span>
+              <span class="lang-en zoom-in">Zoom ×2</span>
+              <span class="lang-ru zoom-out">Уменьшить</span>
+              <span class="lang-en zoom-out">Zoom out</span>
+            </button>
+            <p id="zoom-hint" hidden class="text-xs text-neutral-500 text-right">
+              <span class="lang-ru">Перетаскивайте изображение для просмотра деталей</span>
+              <span class="lang-en">Drag the image to explore details</span>
+            </p>
+          </div>
         </div>
       </section>
 
@@ -194,20 +203,93 @@ const details = [
   const zoom = document.getElementById('zoom-toggle');
   const img = document.getElementById('artwork-image');
   const viewport = document.getElementById('image-viewport');
+  const zoomHint = document.getElementById('zoom-hint');
+  let magnified = false;
+  let offsetX = 0;
+  let offsetY = 0;
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let originX = 0;
+  let originY = 0;
+  let dragging = false;
+
+  function clamp(value: number, min: number, max: number) {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function renderZoom() {
+    if (!img || !viewport || !zoom) return;
+
+    // CSS transforms do not affect layout. Keep the image centered and
+    // constrain any panning to the displayed, scaled artwork bounds.
+    const maxX = Math.max(0, (img.offsetWidth * 2 - viewport.clientWidth) / 2);
+    const maxY = Math.max(0, (img.offsetHeight * 2 - viewport.clientHeight) / 2);
+    offsetX = magnified ? clamp(offsetX, -maxX, maxX) : 0;
+    offsetY = magnified ? clamp(offsetY, -maxY, maxY) : 0;
+
+    img.style.transform = magnified
+      ? `translate3d(${offsetX}px, ${offsetY}px, 0) scale(2)`
+      : '';
+    zoom.setAttribute('aria-pressed', String(magnified));
+    viewport.classList.toggle('zoom-active', magnified);
+    if (zoomHint) zoomHint.hidden = !magnified;
+  }
+
   zoom?.addEventListener('click', () => {
-    const active = zoom.getAttribute('aria-pressed') !== 'true';
-    zoom.setAttribute('aria-pressed', String(active));
-    img?.classList.toggle('detail-magnified', active);
-    viewport?.classList.toggle('zoom-active', active);
+    magnified = !magnified;
+    if (!magnified) {
+      offsetX = 0;
+      offsetY = 0;
+      dragging = false;
+      viewport?.classList.remove('is-panning');
+    }
+    renderZoom();
   });
+
+  img?.addEventListener('pointerdown', (event: PointerEvent) => {
+    if (!magnified || !img || event.button !== 0) return;
+    dragging = true;
+    dragStartX = event.clientX;
+    dragStartY = event.clientY;
+    originX = offsetX;
+    originY = offsetY;
+    img.setPointerCapture(event.pointerId);
+    viewport?.classList.add('is-panning');
+    event.preventDefault();
+  });
+
+  img?.addEventListener('pointermove', (event: PointerEvent) => {
+    if (!dragging || !magnified) return;
+    offsetX = originX + (event.clientX - dragStartX);
+    offsetY = originY + (event.clientY - dragStartY);
+    renderZoom();
+  });
+
+  function stopPanning() {
+    dragging = false;
+    viewport?.classList.remove('is-panning');
+  }
+
+  img?.addEventListener('pointerup', stopPanning);
+  img?.addEventListener('pointercancel', stopPanning);
+  img?.addEventListener('lostpointercapture', stopPanning);
+  window.addEventListener('resize', renderZoom);
+
 </script>
 <style is:global>
   body { font-family: 'Inter', sans-serif; }
   .font-serif { font-family: 'Cormorant Garamond', serif; }
   html[data-lang="ru"] .lang-en, html[data-lang="en"] .lang-ru { display: none !important; }
   .lang-btn-active { background:#262626;color:#f5f5f5 !important; }
-  #image-viewport.zoom-active { display:block; }
-  #artwork-image.detail-magnified { width:200%;max-width:none;max-height:none; }
+  #artwork-image { transform-origin:center center; transition:transform 180ms ease-out; }
+  #image-viewport.zoom-active #artwork-image { cursor:grab; touch-action:none; }
+  #image-viewport.zoom-active.is-panning #artwork-image { cursor:grabbing; transition:none; }
+  #zoom-toggle .zoom-out { display:none; }
+  #zoom-toggle[aria-pressed="true"] .zoom-in { display:none; }
+  #zoom-toggle[aria-pressed="true"] .zoom-out { display:inline; }
+  @media (prefers-reduced-motion: reduce) {
+    #artwork-image { transition:none; }
+  }
 </style>
 </body>
 </html>
