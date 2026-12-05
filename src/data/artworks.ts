@@ -90,6 +90,32 @@ const workingRecords: Record<string, WorkingRecord> = {
     visualNoteRu: 'На светлом листе две группы красновато-коричневых фигур и штрихов разделены свободным промежутком. Внимание перемещается от более плотного пятна слева к фигуративному мотиву справа.',
     visualNoteEn: 'Two groups of reddish-brown figures and strokes are separated by an open interval on the light sheet. The eye moves from the denser cluster on the left to the figurative motif on the right.',
   },
+  // YP-012–016: provisional visual descriptions from the catalogue screenshot.
+  'YP-012': {
+    motifs: ['figure', 'colour-line'],
+    visualNoteRu: 'Красноватые штрихи намечают поворот человеческой фигуры. Более плотные участки рисунка в верхней и средней части переходят в лёгкие, почти исчезающие контуры.',
+    visualNoteEn: 'Reddish strokes suggest the turn of a human figure. Denser areas in the upper and middle sections give way to light, almost disappearing contours.',
+  },
+  'YP-013': {
+    motifs: ['figure', 'space'],
+    visualNoteRu: 'Фигурные мотивы в правой части листа соседствуют с лёгкими линиями и пятнами слева. Горизонтальный формат и неравномерная плотность штрихов создают ощущение протяжённого пространства.',
+    visualNoteEn: 'Figurative motifs on the right of the sheet sit alongside light lines and marks on the left. The horizontal format and varying density of strokes suggest an extended space.',
+  },
+  'YP-014': {
+    motifs: ['colour-line', 'space'],
+    visualNoteRu: 'Небольшое прямоугольное изображение в синих тонах окружено широкими светлыми полями. Неровные края бумаги и мелкие цветовые отметки рядом с центральным мотивом усиливают контраст между геометрией изображения и фактурой листа.',
+    visualNoteEn: 'A small rectangular image in blue tones is surrounded by broad pale margins. The irregular paper edges and small coloured marks near the central motif emphasise the contrast between the geometry of the image and the texture of the sheet.',
+  },
+  'YP-015': {
+    motifs: ['colour-line', 'space'],
+    visualNoteRu: 'Внутри небольшого синего прямоугольника насыщенные пятна соседствуют со светлыми участками. Широкое поле бумаги с неровным краем придаёт камерному изображению особую выразительность.',
+    visualNoteEn: 'Within a small blue rectangle, saturated patches sit alongside lighter areas. The broad, irregular-edged paper margin lends the intimate image a distinctive presence.',
+  },
+  'YP-016': {
+    motifs: ['figure', 'space'],
+    visualNoteRu: 'Небольшой мотив в тёплых красноватых тонах расположен на светлом листе. Свободные поля вокруг него подчёркивают компактность композиции и направленность её линий.',
+    visualNoteEn: 'A small motif in warm reddish tones occupies a pale sheet. The open margins around it emphasise the compact composition and the direction of its lines.',
+  },
   'YP-020': {
     authorPassepartout: true,
   },
