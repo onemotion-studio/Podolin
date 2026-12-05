@@ -7,6 +7,7 @@
 export interface Artwork {
   id: string;
   image: string;
+  motifs?: ('figure' | 'space' | 'nature' | 'colour-line' | 'fantasy')[]; // provisional editorial tags, not artist's series
   proposedTitleRu?: string;
   proposedTitleEn?: string;
   visualNoteRu?: string;
@@ -31,48 +32,63 @@ type WorkingRecord = Omit<Artwork, 'id' | 'image'>;
 const workingRecords: Record<string, WorkingRecord> = {
   // YP-001–005: expanded visual notes based on catalogue overview; details and inscriptions await full-size photo review.
   'YP-001': {
+    motifs: ['figure', 'space'],
     visualNoteRu: 'Фигуры и стул образуют компактную группу в левой части композиции. Светлые участки силуэтов выделяются на тёплом коричневом фоне, оставляя справа пространство для свободного движения графических линий.',
     visualNoteEn: 'Figures and a chair form a compact group on the left of the composition. Light areas of the silhouettes stand out against a warm brown ground, leaving room on the right for the free movement of graphic lines.',
     techniqueHypothesisRu: 'Возможно печатная графика; требуется проверка оригинала и обозначений на полях.',
     techniqueHypothesisEn: 'Possibly a print; verification of the original and margin inscriptions is needed.',
   },
   'YP-002': {
+    motifs: ['nature', 'colour-line'],
     visualNoteRu: 'Крупные оранжевые цветы заполняют почти всю поверхность листа. Повторение округлых форм и контраст тёплых лепестков с прохладным зеленоватым фоном создают живой ритм.',
     visualNoteEn: 'Large orange flowers fill almost the entire sheet. Repeated rounded shapes and the contrast between warm petals and the cooler greenish ground create a lively rhythm.',
     techniqueHypothesisRu: 'Возможно цветная печатная графика; способ печати не подтверждён.',
     techniqueHypothesisEn: 'Possibly a colour print; exact process is unverified.',
   },
   'YP-003': {
+    motifs: ['colour-line', 'space'],
     visualNoteRu: 'Едва различимые линии и небольшие тёплые пятна возникают на светлом листе. Свободные участки бумаги становятся важной частью композиции.',
     visualNoteEn: 'Faint lines and small warm-toned marks emerge on a light sheet. Open areas of paper become an important part of the composition.',
   },
   'YP-004': {
+    motifs: ['figure'],
     visualNoteRu: 'Согнутая фигура выделяется светлым силуэтом на фоне плотной охристой штриховки. Контраст между свободными контурами тела и насыщенным фоном подчёркивает пластику позы.',
     visualNoteEn: 'A bent figure stands out as a light silhouette against dense ochre hatching. The contrast between the free contours of the body and the richly worked ground emphasises the pose.',
     techniqueHypothesisRu: 'Напоминает работу сангиной; рисунок это или оттиск — пока неизвестно.',
     techniqueHypothesisEn: 'Resembles sanguine drawing; whether it is an original drawing or print remains unknown.',
   },
   'YP-005': {
+    motifs: ['colour-line'],
     visualNoteRu: 'Синие штрихи и пятна образуют свободную композицию. Плотные скопления линий чередуются с почти незатронутыми участками бумаги, создавая ощущение движения и глубины.',
     visualNoteEn: 'Blue strokes and marks form a free composition. Dense clusters of lines alternate with almost untouched areas of paper, creating a sense of movement and depth.',
   },
+  // YP-006, 007, 009–011: visual review of catalogue and exhibition screenshots; inscriptions and technique remain unverified.
   'YP-006': {
-    visualNoteRu: 'Многофигурная композиция в тёплом тоне.',
-    visualNoteEn: 'A multi-figure composition in warm tones.',
+    motifs: ['figure', 'colour-line'],
+    visualNoteRu: 'Вертикальные силуэты нескольких фигур образуют тесную группу. Их светлые контуры проступают на фоне густой охристо-зеленоватой штриховки.',
+    visualNoteEn: 'The upright silhouettes of several figures form a close group. Their light contours emerge against dense ochre and greenish hatching.',
   },
   'YP-007': {
-    visualNoteRu: 'Вертикальная композиция с центральным изображением стула.',
-    visualNoteEn: 'Vertical composition with a chair as its central motif.',
+    motifs: ['space', 'colour-line'],
+    visualNoteRu: 'Светлые перекладины стула проступают среди неровных охристых пятен. Геометрия предмета противопоставлена свободным, текучим очертаниям окружающих форм.',
+    visualNoteEn: 'The light crossbars of a chair emerge among irregular ochre patches. The geometry of the object contrasts with the free, flowing contours around it.',
   },
   'YP-009': {
-    visualNoteRu: 'Небольшой фигуративный образ, выполненный тёплым тоном.',
-    visualNoteEn: 'A small figurative motif in warm tones.',
+    motifs: ['figure', 'space'],
+    visualNoteRu: 'Небольшая фигура, намеченная красновато-коричневыми штрихами, сосредоточена в центре светлого листа. Протяжённая горизонтальная линия подчёркивает её положение в пространстве.',
+    visualNoteEn: 'A small figure traced in reddish-brown strokes occupies the centre of a light sheet. An extended horizontal line emphasises its position in space.',
   },
   'YP-010': {
-    visualNoteRu: 'Нежный женский силуэт и небольшой букет.',
-    visualNoteEn: 'A delicate female silhouette and a small bouquet.',
+    motifs: ['figure', 'nature'],
+    visualNoteRu: 'Женская фигура показана со спины, с чуть склонённой головой. Плотные штрихи волос и цветов контрастируют с лёгкими, прерывистыми линиями тела; большая часть листа остаётся свободной.',
+    visualNoteEn: 'A female figure is seen from behind, her head slightly bowed. Dense strokes describing the hair and flowers contrast with the delicate, broken lines of the body; much of the sheet remains open.',
     techniqueHypothesisRu: 'Похоже на рисунок сангиной; подтверждение по оригиналу необходимо.',
     techniqueHypothesisEn: 'Looks similar to a sanguine drawing; confirmation from the original is needed.',
+  },
+  'YP-011': {
+    motifs: ['figure', 'space'],
+    visualNoteRu: 'На светлом листе две группы красновато-коричневых фигур и штрихов разделены свободным промежутком. Внимание перемещается от более плотного пятна слева к фигуративному мотиву справа.',
+    visualNoteEn: 'Two groups of reddish-brown figures and strokes are separated by an open interval on the light sheet. The eye moves from the denser cluster on the left to the figurative motif on the right.',
   },
   'YP-020': {
     authorPassepartout: true,
@@ -81,6 +97,7 @@ const workingRecords: Record<string, WorkingRecord> = {
     authorPassepartout: true,
   },
   'YP-034': {
+    motifs: ['figure', 'fantasy'],
     visualNoteRu: 'Крылатая фигура, словно зависшая в воздухе, удерживает тонкую нить. Плотная штриховка центрального образа контрастирует с едва различимыми очертаниями окружающих фигур.',
     visualNoteEn: 'A winged figure, seemingly suspended in the air, holds a fine thread. The dense hatching of the central figure contrasts with the faint outlines of the surrounding forms.',
     // Research note (unverified): the red mark appears to be accompanied by characters resembling “05”.
