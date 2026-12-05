@@ -68,19 +68,19 @@ const details = [
                class="block max-w-full max-h-[76vh] h-auto object-contain select-none"
                draggable="false" loading="eager" decoding="async"/>
         </div>
-        <div class="flex items-start sm:items-center justify-between gap-3 pt-3 flex-wrap">
-          <p class="text-xs text-neutral-500 max-w-lg leading-relaxed">
+        <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_10rem] items-start gap-x-4 gap-y-3 pt-3">
+          <p class="text-xs text-neutral-500 max-w-lg min-w-0 leading-relaxed">
             <span class="lang-ru">Исходная фотография, без генеративных изменений. Авторское паспарту, если присутствует, сохранено.</span>
             <span class="lang-en">Original photograph, without generative changes. The artist's passepartout is preserved when present.</span>
           </p>
-          <div class="flex flex-col items-end gap-2">
-            <button id="zoom-toggle" type="button" aria-pressed="false" aria-controls="image-viewport" class="border border-neutral-700 rounded px-4 py-2 text-sm text-neutral-300 hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+          <div class="flex flex-col items-end gap-2 w-40 justify-self-end">
+            <button id="zoom-toggle" type="button" aria-pressed="false" aria-controls="image-viewport" class="w-full whitespace-nowrap border border-neutral-700 rounded px-4 py-2 text-sm text-neutral-300 hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
               <span class="lang-ru zoom-in">Увеличить ×2</span>
               <span class="lang-en zoom-in">Zoom ×2</span>
               <span class="lang-ru zoom-out">Уменьшить</span>
               <span class="lang-en zoom-out">Zoom out</span>
             </button>
-            <p id="zoom-hint" hidden class="text-xs text-neutral-500 text-right">
+            <p id="zoom-hint" hidden class="text-xs text-neutral-500 text-right w-full">
               <span class="lang-ru">Перетаскивайте изображение для просмотра деталей</span>
               <span class="lang-en">Drag the image to explore details</span>
             </p>
