@@ -28,10 +28,10 @@ const details = [
   <meta charset="utf-8"/>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <meta name="description" content={\`Юрий Подолин — \${titleRu}. Произведение из частной коллекции, каталожный номер \${art.id}.\`} />
+  <meta name="description" content={`Юрий Подолин — ${titleRu}. Произведение из частной коллекции, каталожный номер ${art.id}.`} />
   <title>{titleRu} · Юрий Подолин · Частная коллекция</title>
   <meta property="og:type" content="article"/>
-  <meta property="og:title" content={\`\${titleRu} — Yuri Podolin\`}/>
+  <meta property="og:title" content={`${titleRu} — Yuri Podolin`}/>
   <meta property="og:image" content={new URL(art.image, Astro.url).href}/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -64,7 +64,7 @@ const details = [
     <div class="grid lg:grid-cols-[minmax(0,1.55fr)_minmax(280px,0.8fr)] gap-8 xl:gap-16 items-start">
       <section aria-label="Изображение произведения / Artwork reproduction">
         <div id="image-viewport" class="bg-[#111] border border-neutral-800 overflow-auto flex items-center justify-center min-h-64 max-h-[76vh] rounded-sm">
-          <img id="artwork-image" src={art.image} alt={\`Юрий Подолин — \${titleRu}, \${art.id}\`}
+          <img id="artwork-image" src={art.image} alt={`Юрий Подолин — ${titleRu}, ${art.id}`}
                class="block max-w-full max-h-[76vh] h-auto object-contain"
                loading="eager" decoding="async"/>
         </div>
@@ -115,7 +115,7 @@ const details = [
           <div class="py-4 flex gap-4 justify-between">
             <dt class="text-neutral-500"><span class="lang-ru">Размеры</span><span class="lang-en">Dimensions</span></dt>
             <dd class="text-right">{art.paperHeightCm && art.paperWidthCm
-              ? \`\${art.paperHeightCm} × \${art.paperWidthCm} см\`
+              ? `${art.paperHeightCm} × ${art.paperWidthCm} см`
               : <><span class="lang-ru">Будут измерены позже</span><span class="lang-en">To be measured</span></>}</dd>
           </div>
         </dl>
@@ -139,10 +139,10 @@ const details = [
           </p>
         )}
         <div class="mt-10 border-t border-neutral-800 pt-5 flex items-center justify-between gap-4">
-          <a href={\`/collection/\${prev.id.toLowerCase()}/\`} class="text-sm text-neutral-400 hover:text-white">
+          <a href={`/collection/${prev.id.toLowerCase()}/`} class="text-sm text-neutral-400 hover:text-white">
             <span class="lang-ru">← Предыдущая</span><span class="lang-en">← Previous</span>
           </a>
-          <a href={\`/collection/\${next.id.toLowerCase()}/\`} class="text-sm text-neutral-400 hover:text-white text-right">
+          <a href={`/collection/${next.id.toLowerCase()}/`} class="text-sm text-neutral-400 hover:text-white text-right">
             <span class="lang-ru">Следующая →</span><span class="lang-en">Next →</span>
           </a>
         </div>
@@ -159,7 +159,7 @@ const details = [
         {details.map((detail) => (
           <figure>
             <div class="aspect-square bg-[#151515] border border-neutral-800 overflow-hidden"
-              style={\`background-image:url('\${art.image}');background-size:230% auto;background-position:\${detail.pos};background-repeat:no-repeat\`}>
+              style={`background-image:url('${art.image}');background-size:230% auto;background-position:${detail.pos};background-repeat:no-repeat`}>
             </div>
             <figcaption class="text-xs text-neutral-500 mt-2">
               <span class="lang-ru">{detail.labelRu}</span><span class="lang-en">{detail.labelEn}</span>
