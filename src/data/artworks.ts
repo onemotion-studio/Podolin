@@ -116,8 +116,32 @@ const workingRecords: Record<string, WorkingRecord> = {
     visualNoteRu: 'Небольшой мотив в тёплых красноватых тонах расположен на светлом листе. Свободные поля вокруг него подчёркивают компактность композиции и направленность её линий.',
     visualNoteEn: 'A small motif in warm reddish tones occupies a pale sheet. The open margins around it emphasise the compact composition and the direction of its lines.',
   },
+  // YP-017–021: preliminary observations from the catalogue overview.
+  'YP-017': {
+    motifs: ['figure', 'colour-line'],
+    visualNoteRu: 'Композиция выдержана в насыщенных охристо-оранжевых тонах. Фигурный мотив в средней части почти сливается с окружающими пятнами; изображение строится на тональных переходах внутри одного цветового диапазона.',
+    visualNoteEn: 'The composition is rendered in saturated ochre and orange tones. A figurative motif near the centre almost merges with the surrounding patches; the image relies on tonal shifts within a single colour range.',
+  },
+  'YP-018': {
+    motifs: ['figure', 'space'],
+    visualNoteRu: 'Небольшой красноватый мотив расположен на вертикальном светлом листе. Свободное поле бумаги окружает группу штрихов, подчёркивая её компактность и ощущение движения.',
+    visualNoteEn: 'A small reddish motif occupies a pale vertical sheet. Open paper surrounds the cluster of strokes, emphasising its compactness and sense of movement.',
+  },
+  'YP-019': {
+    motifs: ['figure', 'space'],
+    visualNoteRu: 'В центре небольшого светлого листа сосредоточена группа тёплых цветовых пятен и линий. Свободные поля придают композиции лёгкость, а разнонаправленные штрихи создают впечатление движения.',
+    visualNoteEn: 'A cluster of warm-coloured marks and lines occupies the centre of a small pale sheet. Open margins lend the composition lightness, while strokes in different directions suggest movement.',
+  },
   'YP-020': {
     authorPassepartout: true,
+    motifs: ['figure', 'space', 'colour-line'],
+    visualNoteRu: 'В вертикальной композиции тёплые красновато-охристые формы сосредоточены преимущественно слева и в центре. Фигурные контуры соседствуют с широким светлым полем справа, создавая асимметричное равновесие.',
+    visualNoteEn: 'In this vertical composition, warm reddish-ochre forms are concentrated mostly on the left and in the centre. Figurative contours sit alongside a broad pale area on the right, creating an asymmetrical balance.',
+  },
+  'YP-021': {
+    motifs: ['figure', 'space'],
+    visualNoteRu: 'Красноватые фигурные мотивы и более плотные вертикальные линии образуют компактную группу на горизонтальном листе. Светлые поля отделяют эту небольшую сцену от краёв бумаги.',
+    visualNoteEn: 'Reddish figurative motifs and denser vertical lines form a compact group on a horizontal sheet. Pale margins separate this small scene from the edges of the paper.',
   },
   'YP-030': {
     authorPassepartout: true,
