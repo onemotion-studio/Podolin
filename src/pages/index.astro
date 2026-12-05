@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { artworks, featuredArtworks } from '../data/artworks';
+import { artworks, featuredArtworks, displayTitle } from '../data/artworks';
 ---
 
 <html lang="ru" data-lang="ru">
@@ -139,10 +139,16 @@ import { artworks, featuredArtworks } from '../data/artworks';
         <section id="gallery" class="py-32 px-6 bg-[#0a0a0a]">
             <div class="max-w-7xl mx-auto">
                 <div class="flex items-end justify-between mb-16 border-b border-neutral-900 pb-6">
-                    <h2 class="font-serif text-4xl text-neutral-100">
-                        <span class="lang-ru">Коллекция</span>
-                        <span class="lang-en">Collection</span>
-                    </h2>
+                    <div>
+                        <h2 class="font-serif text-4xl text-neutral-100 mb-3">
+                            <span class="lang-ru">Коллекция</span>
+                            <span class="lang-en">Collection</span>
+                        </h2>
+                        <p class="text-sm text-neutral-500 max-w-xl">
+                            <span class="lang-ru">У некоторых произведений указаны предварительные названия, предложенные составителями коллекции, а не художником.</span>
+                            <span class="lang-en">Some works have provisional descriptive titles proposed by the collection editors, not by the artist.</span>
+                        </p>
+                    </div>
                     <div class="text-sm text-neutral-500 font-mono">
                         <span class="lang-ru">{artworks.length} произведений</span>
                         <span class="lang-en">{artworks.length} artworks</span>
@@ -169,12 +175,17 @@ import { artworks, featuredArtworks } from '../data/artworks';
                                 decoding="async"
                             />
                             
+                            <a href={`/collection/${art.id.toLowerCase()}/`} 
+                                class="absolute z-20 top-3 right-3 bg-[#0a0a0a]/85 border border-neutral-700 rounded px-3 py-2 text-xs text-neutral-100 hover:bg-neutral-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                                aria-label={`Открыть страницу произведения ${art.id} / Artwork details`}>
+                                <span class="lang-ru">Подробнее ↗</span><span class="lang-en">Details ↗</span>
+                            </a>
                             <!-- Оверлей при наведении -->
                             <div class="absolute inset-0 bg-gradient-to-t from-[#050505]/95 via-[#050505]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-neutral-200 pointer-events-none">
                                 <span class="text-xs font-mono tracking-widest text-neutral-400 mb-1">{art.id}</span>
                                 <h3 class="font-serif text-xl text-neutral-100 mb-2 drop-shadow-md">
-                                    <span class="lang-ru">Работа из коллекции</span>
-                                    <span class="lang-en">Collection artwork</span>
+                                    <span class="lang-ru">{displayTitle(art, 'ru')}</span>
+                                    <span class="lang-en">{displayTitle(art, 'en')}</span>
                                 </h3>
                                 <div class="text-xs font-light text-neutral-400 border-t border-neutral-800 pt-3 mt-2">
                                     <span class="lang-ru">Сведения о работе уточняются</span>
@@ -229,8 +240,12 @@ import { artworks, featuredArtworks } from '../data/artworks';
                 <button id="lightbox-next" aria-label="Следующая работа / Next artwork" class="absolute right-0 lg:-right-12 z-20 p-4 text-neutral-500 hover:text-white transition-colors text-3xl font-light select-none hidden md:block cursor-pointer">→</button>
             </div>
 
-            <div class="h-16 flex items-center justify-center text-xs text-neutral-500 font-mono">
+            <div class="min-h-16 flex flex-wrap items-center justify-center gap-6 text-xs text-neutral-500 font-mono">
                 <span id="lightbox-counter"></span>
+                <a id="lightbox-detail-link" href="/#gallery" class="px-3 py-2 border border-neutral-700 text-neutral-200 hover:bg-neutral-800 rounded">
+                    <span class="lang-ru">Страница произведения ↗</span>
+                    <span class="lang-en">Artwork details ↗</span>
+                </a>
             </div>
         </div>
     </div>
@@ -293,6 +308,7 @@ import { artworks, featuredArtworks } from '../data/artworks';
         const lightboxImg = document.getElementById('lightbox-img');
         const lightboxId = document.getElementById('lightbox-id');
         const lightboxCounter = document.getElementById('lightbox-counter');
+        const lightboxDetailLink = document.getElementById('lightbox-detail-link');
         const lightboxBg = document.getElementById('lightbox-bg');
         const lightboxClose = document.getElementById('lightbox-close');
         const lightboxPrev = document.getElementById('lightbox-prev');
@@ -309,6 +325,7 @@ import { artworks, featuredArtworks } from '../data/artworks';
             if (lightboxImg) lightboxImg.src = src;
             if (lightboxId) lightboxId.textContent = id;
             if (lightboxCounter) lightboxCounter.textContent = `${currentIndex + 1} / ${artItems.length}`;
+            if (lightboxDetailLink) lightboxDetailLink.setAttribute('href', `/collection/${id.toLowerCase()}/`);
 
             lightbox?.removeAttribute('inert');
             lightbox?.setAttribute('aria-hidden', 'false');
@@ -347,6 +364,7 @@ import { artworks, featuredArtworks } from '../data/artworks';
         }
 
         artItems.forEach((item, index) => {
+            item.querySelectorAll('a').forEach((link) => link.addEventListener('click', (event) => event.stopPropagation()));
             item.addEventListener('click', () => openLightbox(index));
             item.addEventListener('keydown', (event) => {
                 if (event.key === 'Enter' || event.key === ' ') {
