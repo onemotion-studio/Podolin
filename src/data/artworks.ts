@@ -282,11 +282,28 @@ const workingRecords: Record<string, WorkingRecord> = {
     visualNoteRu: 'Фигурный мотив в средней части горизонтальной композиции проступает среди близких по тону охристо-оранжевых пятен. Мягкие переходы между светлыми и тёмными участками подчёркивают округлые очертания центральной формы.',
     visualNoteEn: 'A figurative motif in the middle of the horizontal composition emerges among closely related ochre and orange patches. Soft transitions between light and dark areas emphasise the rounded contours of the central form.',
   },
+  // YP-048–051: preliminary visual descriptions from the enlarged catalogue screenshot.
+  'YP-048': {
+    motifs: ['figure', 'colour-line', 'space'],
+    visualNoteRu: 'Сидящая фигура со склонённой головой намечена лёгкими красноватыми линиями. Более плотное пятно в верхней части силуэта контрастирует с открытыми участками бумаги; свободные штрихи внизу обозначают опору фигуры.',
+    visualNoteEn: 'A seated figure with a bowed head is traced in delicate reddish lines. A denser patch in the upper part of the silhouette contrasts with open areas of paper; loose strokes below suggest the figure’s support.',
+  },
+  'YP-049': {
+    motifs: ['figure', 'space', 'colour-line'],
+    visualNoteRu: 'Наклонённая вперёд фигура образует вытянутый силуэт в центре светлого листа. Тёплые охристые линии подчёркивают изгиб корпуса, а рассеянные штрихи у краёв оставляют пространство вокруг основного мотива свободным.',
+    visualNoteEn: 'A figure leaning forward forms an elongated silhouette in the centre of a pale sheet. Warm ochre lines emphasise the curve of the torso, while scattered strokes near the edges leave open space around the central motif.',
+  },
   'YP-050': {
     authorPassepartout: true,
+    motifs: ['colour-line', 'space'],
+    visualNoteRu: 'Несколько красновато-коричневых пятен и едва заметных линий распределены по горизонтальному листу. Более плотные участки слева и справа внизу разделены обширным светлым промежутком, благодаря которому отдельные формы воспринимаются особенно отчётливо.',
+    visualNoteEn: 'Several reddish-brown marks and barely visible lines are distributed across a horizontal sheet. Denser areas on the left and lower right are separated by a broad pale interval, making the individual forms especially distinct.',
   },
   'YP-051': {
     authorPassepartout: true,
+    motifs: ['figure', 'space', 'colour-line'],
+    visualNoteRu: 'Две группы тёплых красноватых штрихов по сторонам листа обрамляют более светлое центральное пространство. Среди пересекающихся линий различимы фигурные мотивы; плотность рисунка меняется от края к центру композиции.',
+    visualNoteEn: 'Two groups of warm reddish strokes at the sides of the sheet frame a paler central space. Figurative motifs are discernible among intersecting lines; the density of the drawing changes from the edges towards the centre of the composition.',
   },
 };
 
