@@ -1,6 +1,7 @@
 ---
 import '../../styles/global.css';
-import { artworks, displayTitle, type Artwork } from '../../data/artworks';
+import { artworks, displayTitle, thematicSelections, type Artwork } from '../../data/artworks';
+import { exhibitions } from '../../data/exhibitions';
 
 export function getStaticPaths() {
   return artworks.map((art) => ({
@@ -16,6 +17,23 @@ const prev = artworks[(index - 1 + artworks.length) % artworks.length];
 const next = artworks[(index + 1) % artworks.length];
 const titleRu = displayTitle(art, 'ru');
 const titleEn = displayTitle(art, 'en');
+
+// Editorial proximity only: narrower shared selections have greater weight.
+// A small bonus for shared visual motifs breaks ties without inventing relationships.
+const artThemes = thematicSelections.filter(theme => theme.artworkIds.includes(art.id));
+const includedExhibitions = exhibitions.filter(exhibition => exhibition.works.some(work => work.id === art.id));
+const relatedWorks = artworks
+  .filter(candidate => candidate.id !== art.id)
+  .map(candidate => {
+    const shared = artThemes.filter(theme => theme.artworkIds.includes(candidate.id))
+      .sort((a, b) => a.artworkIds.length - b.artworkIds.length);
+    const motifMatches = (art.motifs ?? []).filter(motif => candidate.motifs?.includes(motif)).length;
+    const score = shared.reduce((sum, theme) => sum + 20 / theme.artworkIds.length, 0) + motifMatches * 0.15;
+    return { art: candidate, shared, score };
+  })
+  .filter(candidate => candidate.shared.length > 0)
+  .sort((a, b) => b.score - a.score || a.art.id.localeCompare(b.art.id))
+  .slice(0, 3);
 // Coordinates are in the original photograph's pixels, not in generated images.
 type DetailCrop = { labelRu: string; labelEn: string; box: [number, number, number, number] };
 const curatedDetails: Record<string, { width: number; height: number; crops: DetailCrop[] }> = {
@@ -251,6 +269,51 @@ const overviewDetails = [
         </>
       )}
     </section>
+
+    {includedExhibitions.length > 0 && (
+      <section class="mt-16 md:mt-20 border-t border-neutral-800 pt-10" aria-labelledby="artwork-exhibitions-heading">
+        <h2 id="artwork-exhibitions-heading" class="font-serif text-3xl mb-6"><span class="lang-ru">В составе экспозиций</span><span class="lang-en">Featured in exhibitions</span></h2>
+        <div class="grid gap-4 md:grid-cols-2">
+          {includedExhibitions.map(exhibition => (
+            <a href={`/exhibitions/${exhibition.slug}/#work-${art.id.toLowerCase()}`} class="group grid grid-cols-[88px_minmax(0,1fr)] sm:grid-cols-[112px_minmax(0,1fr)] items-center gap-5 border border-neutral-800 rounded-sm p-4 hover:border-neutral-600 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+              {artworks.find(work => work.id === exhibition.coverId) && (
+                <img src={artworks.find(work => work.id === exhibition.coverId)!.image} alt="" class="w-full aspect-[4/5] object-contain bg-[#111]" loading="lazy" decoding="async" />
+              )}
+              <div>
+                <p class="text-xs tracking-widest uppercase text-neutral-400 mb-2"><span class="lang-ru">Экспозиция</span><span class="lang-en">Exhibition</span> · {exhibition.number}</p>
+                <h3 class="font-serif text-2xl md:text-3xl text-neutral-200 group-hover:text-white"><span class="lang-ru">{exhibition.titleRu}</span><span class="lang-en">{exhibition.titleEn}</span></h3>
+                <p class="text-xs mt-3 text-neutral-400"><span class="lang-ru">Смотреть в контексте выставки →</span><span class="lang-en">View in exhibition context →</span></p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {relatedWorks.length > 0 && (
+      <section class="mt-16 md:mt-20 border-t border-neutral-800 pt-10" aria-labelledby="related-works-heading">
+        <div class="flex flex-wrap items-baseline justify-between gap-3 mb-3">
+          <h2 id="related-works-heading" class="font-serif text-3xl"><span class="lang-ru">Близкие произведения</span><span class="lang-en">Related works</span></h2>
+          <a href="/collection/" class="text-sm text-neutral-400 hover:text-white"><span class="lang-ru">Все произведения →</span><span class="lang-en">All works →</span></a>
+        </div>
+        <p class="text-sm text-neutral-400 max-w-2xl mb-8"><span class="lang-ru">Работы из общих тематических подборок. Связи предложены составителями коллекции.</span><span class="lang-en">Works from shared thematic selections. Connections are proposed by the collection editors.</span></p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8">
+          {relatedWorks.map(({art: related, shared}) => (
+            <a href={`/collection/${related.id.toLowerCase()}/`} class="block group min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+              <div class="aspect-[4/3] bg-[#111] border border-neutral-800 overflow-hidden flex items-center justify-center">
+                <img src={related.image} alt={displayTitle(related,'ru') + ' · ' + related.id} class="block w-full h-full object-contain motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.015]" loading="lazy" decoding="async" />
+              </div>
+              <div class="flex items-start justify-between gap-2 mt-4">
+                <h3 class="font-serif text-2xl text-neutral-200 leading-tight group-hover:text-white"><span class="lang-ru">{displayTitle(related,'ru')}</span><span class="lang-en">{displayTitle(related,'en')}</span></h3>
+                <span aria-hidden="true" class="text-neutral-400">↗</span>
+              </div>
+              <p class="text-xs font-mono text-neutral-400 mt-2">{related.id}</p>
+              <p class="text-xs text-neutral-400 mt-2 leading-relaxed"><span class="lang-ru">{shared.map(theme => theme.ru).join(' · ')}</span><span class="lang-en">{shared.map(theme => theme.en).join(' · ')}</span></p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
   </main>
 
   <footer class="border-t border-neutral-800 mt-16 py-8 px-6 text-center text-xs text-neutral-400">
