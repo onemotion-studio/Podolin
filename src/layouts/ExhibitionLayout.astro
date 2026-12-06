@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+---
+<html lang="ru" data-lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>{title} · Yuri Podolin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-[#0a0a0a] text-neutral-200 font-sans min-h-screen">
+  <header class="border-b border-neutral-800/80 bg-[#0a0a0a]">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-4 min-h-20 flex flex-wrap items-center justify-between gap-4">
+      <a href="/" class="font-serif text-2xl tracking-wide hover:text-white">Y. Podolin</a>
+      <div class="flex flex-wrap items-center gap-4 sm:gap-8">
+        <nav class="flex flex-wrap gap-4 sm:gap-8 text-sm" aria-label="Navigation">
+          <a href="/exhibitions/" class="text-neutral-100 hover:text-white"><span class="lang-ru">Экспозиции</span><span class="lang-en">Exhibitions</span></a>
+          <a href="/collection/" class="text-neutral-400 hover:text-white"><span class="lang-ru">Коллекция</span><span class="lang-en">Collection</span></a>
+        </nav>
+        <div class="flex gap-1 border border-neutral-800 p-1 rounded" aria-label="Language">
+          <button type="button" id="btn-ru" aria-pressed="true" class="px-2 py-1 text-xs lang-btn-active rounded">RU</button>
+          <button type="button" id="btn-en" aria-pressed="false" class="px-2 py-1 text-xs rounded">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main><slot /></main>
+  <footer class="border-t border-neutral-800 py-8 px-6 text-center text-xs text-neutral-400"><span class="lang-ru">Частная коллекция произведений Юрия Подолина</span><span class="lang-en">Private collection of works by Yuri Podolin</span></footer>
+  <script>
+    const ru = document.getElementById('btn-ru');
+    const en = document.getElementById('btn-en');
+    function setLang(lang: 'ru' | 'en') {
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+      ru?.setAttribute('aria-pressed', String(lang === 'ru'));
+      en?.setAttribute('aria-pressed', String(lang === 'en'));
+      ru?.classList.toggle('lang-btn-active', lang === 'ru');
+      en?.classList.toggle('lang-btn-active', lang === 'en');
+      try { localStorage.setItem('podolin-lang', lang); } catch {}
+    }
+    ru?.addEventListener('click', () => setLang('ru'));
+    en?.addEventListener('click', () => setLang('en'));
+    try { setLang(localStorage.getItem('podolin-lang') === 'en' ? 'en' : 'ru'); } catch { setLang('ru'); }
+  </script>
+</body>
+</html>
+<style is:global>
+  body { font-family: 'Inter', sans-serif; }
+  .font-serif { font-family: 'Cormorant Garamond', serif; }
+  html[data-lang="ru"] .lang-en, html[data-lang="en"] .lang-ru { display:none !important; }
+  .lang-btn-active { background:#262626;color:#f5f5f5; }
+  a:focus-visible, button:focus-visible { outline:2px solid #ddd; outline-offset:4px; }
+</style>
