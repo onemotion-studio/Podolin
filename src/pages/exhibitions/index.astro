@@ -1,0 +1,31 @@
+---
+import ExhibitionLayout from '../../layouts/ExhibitionLayout.astro';
+import { exhibitions } from '../../data/exhibitions';
+import { artworks, displayTitle } from '../../data/artworks';
+---
+<ExhibitionLayout title="Экспозиции / Exhibitions" description="Тематические онлайн-экспозиции частного собрания произведений Юрия Подолина.">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24">
+    <div class="max-w-2xl mb-14 md:mb-20">
+      <p class="text-xs uppercase tracking-[0.25em] text-neutral-400 mb-5"><span class="lang-ru">Частное собрание</span><span class="lang-en">Private collection</span></p>
+      <h1 class="font-serif text-5xl md:text-7xl mb-5"><span class="lang-ru">Экспозиции</span><span class="lang-en">Exhibitions</span></h1>
+      <p class="text-neutral-300 leading-relaxed"><span class="lang-ru">Разные способы увидеть коллекцию: небольшие выставки, в которых произведения вступают в диалог друг с другом.</span><span class="lang-en">Different ways to encounter the collection: intimate exhibitions in which works enter into dialogue with one another.</span></p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-10 md:gap-14">
+      {[...exhibitions].reverse().map(exhibition => {
+        const cover = artworks.find(art => art.id === exhibition.coverId);
+        return (
+          <article class="border-t border-neutral-800 pt-5">
+            <a href={`/exhibitions/${exhibition.slug}/`} class="block group">
+              {cover && <img src={cover.image} alt={displayTitle(cover,'ru')} class="w-full aspect-[4/3] object-contain bg-[#101010]" loading="lazy" decoding="async" />}
+              <p class="text-xs uppercase tracking-widest text-neutral-400 mt-6 mb-3"><span class="lang-ru">Экспозиция</span><span class="lang-en">Exhibition</span> · {exhibition.number}</p>
+              <h2 class="font-serif text-4xl mb-3 group-hover:text-white"><span class="lang-ru">{exhibition.titleRu}</span><span class="lang-en">{exhibition.titleEn}</span></h2>
+              <p class="text-sm text-neutral-400 mb-4"><span class="lang-ru">Произведений: {exhibition.works.length}</span><span class="lang-en">{exhibition.works.length} works</span></p>
+              <p class="text-sm text-neutral-300 underline underline-offset-4"><span class="lang-ru">Смотреть экспозицию →</span><span class="lang-en">Explore exhibition →</span></p>
+            </a>
+          </article>
+        );
+      })}
+    </div>
+    <p class="mt-16 text-sm text-neutral-400 max-w-2xl"><span class="lang-ru">Экспозиции составлены редакцией собрания. Они не являются установленными авторскими сериями.</span><span class="lang-en">Exhibitions are curated by the collection editors and do not represent established artist-defined series.</span></p>
+  </div>
+</ExhibitionLayout>
