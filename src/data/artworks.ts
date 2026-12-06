@@ -229,8 +229,32 @@ const workingRecords: Record<string, WorkingRecord> = {
     visualNoteRu: 'В насыщенном охристом поле различимы мягкие округлые очертания и более тёмные участки по краям. Плавные тональные переходы связывают центральную форму с окружающим пространством.',
     visualNoteEn: 'Soft rounded contours and darker areas near the edges are discernible within a saturated ochre field. Gradual tonal transitions connect the central form to the surrounding space.',
   },
+  // YP-038–042: preliminary observations from enlarged catalogue screenshot, not full-resolution originals.
+  'YP-038': {
+    motifs: ['figure', 'space'],
+    visualNoteRu: 'Красноватая фигура в правой части горизонтального листа противопоставлена лёгким линиям, уходящим влево. Свободное пространство вокруг них подчёркивает разницу между плотностью силуэта и едва намеченными контурами.',
+    visualNoteEn: 'A reddish figure on the right of the horizontal sheet contrasts with delicate lines extending to the left. The open space around them accentuates the difference between the dense silhouette and faint contours.',
+  },
+  'YP-039': {
+    motifs: ['figure', 'colour-line'],
+    visualNoteRu: 'Вертикальный человеческий силуэт возникает среди прерывистых красноватых штрихов. Более плотные пятна слева и в нижней части соседствуют с почти исчезающим контуром справа.',
+    visualNoteEn: 'An upright human silhouette emerges among broken reddish strokes. Denser marks on the left and in the lower area sit alongside an almost disappearing contour on the right.',
+  },
   'YP-040': {
     authorPassepartout: true,
+    motifs: ['figure', 'space'],
+    visualNoteRu: 'Небольшая оранжево-красная фигура на светлом листе показана в динамичной позе. Поднятая рука и разнонаправленные линии силуэта создают ощущение движения, усиленное свободными полями бумаги.',
+    visualNoteEn: 'A small orange-red figure on a pale sheet is shown in a dynamic pose. A raised arm and lines extending in different directions suggest movement, emphasised by the open paper margins.',
+  },
+  'YP-041': {
+    motifs: ['figure', 'space'],
+    visualNoteRu: 'Два фигурных мотива расположены рядом с предметами, напоминающими стулья. Вертикали и диагонали соединяют фигуры и предметы в единую камерную сцену, сохраняя светлый промежуток между ними.',
+    visualNoteEn: 'Two figurative motifs appear beside objects resembling chairs. Vertical and diagonal lines unite the figures and objects in an intimate scene while retaining a pale interval between them.',
+  },
+  'YP-042': {
+    motifs: ['figure', 'space', 'colour-line'],
+    visualNoteRu: 'Фигура в горизонтальной, словно полулежащей позе обозначена тёплыми красноватыми линиями. Плотное пятно в области головы контрастирует с лёгкими контурами корпуса и окружающим светлым пространством.',
+    visualNoteEn: 'A figure in a horizontal, seemingly reclining pose is traced in warm reddish lines. A dense mark around the head contrasts with the delicate contours of the body and the surrounding pale space.',
   },
   'YP-050': {
     authorPassepartout: true,
