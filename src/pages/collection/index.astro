@@ -23,7 +23,8 @@ import { artworks, displayTitle, thematicSelections } from '../../data/artworks'
             <a href="/" class="font-serif text-2xl tracking-wide font-medium text-neutral-100">Y. Podolin</a>
             
             <div class="flex items-center gap-8">
-                <nav class="hidden md:flex gap-8 text-sm font-medium text-neutral-400">
+                <nav class="hidden lg:flex gap-6 text-sm font-medium text-neutral-400">
+                    <a href="/exhibitions/" class="hover:text-neutral-100 transition-colors"><span class="lang-ru">Экспозиции</span><span class="lang-en">Exhibitions</span></a>
                     <a href="#gallery" class="hover:text-neutral-100 transition-colors">
                         <span class="lang-ru">Коллекция</span>
                         <span class="lang-en">Collection</span>
@@ -39,12 +40,13 @@ import { artworks, displayTitle, thematicSelections } from '../../data/artworks'
                 </nav>
 
                 <!-- Компактная навигация на мобильных устройствах -->
-                <details class="relative md:hidden">
+                <details class="relative lg:hidden">
                     <summary class="list-none cursor-pointer px-3 py-2 text-sm text-neutral-300 border border-neutral-800 rounded" aria-label="Меню / Menu">
                         <span class="lang-ru">Меню</span>
                         <span class="lang-en">Menu</span>
                     </summary>
                     <nav class="absolute top-full right-0 mt-2 w-44 flex flex-col gap-1 bg-neutral-900 border border-neutral-800 p-2 rounded shadow-xl">
+                        <a class="px-3 py-2 text-sm hover:bg-neutral-800 rounded" href="/exhibitions/"><span class="lang-ru">Экспозиции</span><span class="lang-en">Exhibitions</span></a>
                         <a class="px-3 py-2 text-sm hover:bg-neutral-800 rounded" href="#gallery">
                             <span class="lang-ru">Коллекция</span><span class="lang-en">Collection</span>
                         </a>
