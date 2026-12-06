@@ -23,7 +23,8 @@ import { artworks, featuredArtworks, displayTitle } from '../data/artworks';
             <a href="/" class="font-serif text-2xl tracking-wide font-medium text-neutral-100">Y. Podolin</a>
             
             <div class="flex items-center gap-8">
-                <nav class="hidden md:flex gap-8 text-sm font-medium text-neutral-400">
+                <nav class="hidden lg:flex gap-6 text-sm font-medium text-neutral-400">
+                    <a href="/exhibitions/" class="hover:text-neutral-100 transition-colors"><span class="lang-ru">Экспозиции</span><span class="lang-en">Exhibitions</span></a>
                     <a href="/collection/" class="hover:text-neutral-100 transition-colors">
                         <span class="lang-ru">Коллекция</span>
                         <span class="lang-en">Collection</span>
@@ -39,12 +40,13 @@ import { artworks, featuredArtworks, displayTitle } from '../data/artworks';
                 </nav>
 
                 <!-- Компактная навигация на мобильных устройствах -->
-                <details class="relative md:hidden">
+                <details class="relative lg:hidden">
                     <summary class="list-none cursor-pointer px-3 py-2 text-sm text-neutral-300 border border-neutral-800 rounded" aria-label="Меню / Menu">
                         <span class="lang-ru">Меню</span>
                         <span class="lang-en">Menu</span>
                     </summary>
                     <nav class="absolute top-full right-0 mt-2 w-44 flex flex-col gap-1 bg-neutral-900 border border-neutral-800 p-2 rounded shadow-xl">
+                        <a class="px-3 py-2 text-sm hover:bg-neutral-800 rounded" href="/exhibitions/"><span class="lang-ru">Экспозиции</span><span class="lang-en">Exhibitions</span></a>
                         <a class="px-3 py-2 text-sm hover:bg-neutral-800 rounded" href="/collection/">
                             <span class="lang-ru">Коллекция</span><span class="lang-en">Collection</span>
                         </a>
@@ -163,6 +165,22 @@ import { artworks, featuredArtworks, displayTitle } from '../data/artworks';
                     );
                 })}
                 <p class="text-xs text-neutral-400"><span class="lang-ru">Кураторский выбор составителей коллекции. Названия произведений — редакционные.</span><span class="lang-en">A selection by the collection editors. Artwork titles are editorial.</span></p>
+                <a href="/exhibitions/lightness-of-presence/" class="inline-block mt-6 text-sm text-neutral-300 underline underline-offset-4 hover:text-white"><span class="lang-ru">Отдельная страница экспозиции →</span><span class="lang-en">Exhibition page →</span></a>
+            </div>
+        </section>
+
+        <section class="py-16 md:py-24 px-6 border-b border-neutral-900">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+                <a href="/exhibitions/islands-of-blue/" class="grid grid-cols-2 gap-3">
+                    {['YP-014','YP-015'].map(id => { const art = artworks.find(item => item.id === id); return art && <img src={art.image} alt={displayTitle(art,'ru')} class="w-full aspect-[2/3] object-contain bg-[#101010]" loading="lazy" decoding="async" />; })}
+                </a>
+                <div>
+                    <p class="text-xs tracking-[0.25em] uppercase text-neutral-400 mb-5"><span class="lang-ru">Кураторская экспозиция · 02</span><span class="lang-en">Curated exhibition · 02</span></p>
+                    <h2 class="font-serif text-4xl md:text-5xl mb-5"><span class="lang-ru">Острова синего</span><span class="lang-en">Islands of Blue</span></h2>
+                    <p class="text-neutral-300 leading-relaxed mb-7"><span class="lang-ru">Четыре небольших изображения словно острова среди светлого пространства бумаги.</span><span class="lang-en">Four small images appear like islands within the pale expanse of paper.</span></p>
+                    <a href="/exhibitions/islands-of-blue/" class="inline-block border border-neutral-600 rounded-md px-6 py-3 text-sm hover:bg-neutral-800"><span class="lang-ru">Смотреть экспозицию →</span><span class="lang-en">Explore exhibition →</span></a>
+                    <a href="/exhibitions/" class="block mt-5 text-sm text-neutral-400 hover:text-white"><span class="lang-ru">Все экспозиции →</span><span class="lang-en">All exhibitions →</span></a>
+                </div>
             </div>
         </section>
 
