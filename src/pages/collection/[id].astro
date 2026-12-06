@@ -1,0 +1,376 @@
+---
+import '../../styles/global.css';
+import { artworks, displayTitle, type Artwork } from '../../data/artworks';
+
+export function getStaticPaths() {
+  return artworks.map((art) => ({
+    params: { id: art.id.toLowerCase() },
+    props: { art },
+  }));
+}
+
+interface Props { art: Artwork; }
+const { art } = Astro.props;
+const index = artworks.findIndex((entry) => entry.id === art.id);
+const prev = artworks[(index - 1 + artworks.length) % artworks.length];
+const next = artworks[(index + 1) % artworks.length];
+const titleRu = displayTitle(art, 'ru');
+const titleEn = displayTitle(art, 'en');
+// Coordinates are in the original photograph's pixels, not in generated images.
+type DetailCrop = { labelRu: string; labelEn: string; box: [number, number, number, number] };
+const curatedDetails: Record<string, { width: number; height: number; crops: DetailCrop[] }> = {
+  'YP-001': {
+    width: 3772, height: 2927,
+    crops: [
+      { labelRu: 'Две фигуры и стул', labelEn: 'Two figures and a chair', box: [460, 215, 1790, 2410] },
+      { labelRu: 'Графическая фактура фона', labelEn: 'Graphic texture of the background', box: [2015, 715, 1540, 1700] },
+      { labelRu: 'Нижний край листа и надписи', labelEn: 'Lower edge and inscriptions', box: [2015, 2585, 1690, 320] },
+    ],
+  },
+  'YP-007': {
+    width: 5872, height: 8192,
+    crops: [
+      { labelRu: 'Стул в центре композиции', labelEn: 'Chair at the centre of the composition', box: [1050, 2050, 3650, 3950] },
+      { labelRu: 'Охристые пятна и контуры', labelEn: 'Ochre patches and contours', box: [650, 800, 4550, 2100] },
+      { labelRu: 'Фактура нижней части', labelEn: 'Texture in the lower area', box: [730, 5280, 4410, 1620] },
+    ],
+  },
+  'YP-010': {
+    width: 2091, height: 3568,
+    crops: [
+      { labelRu: 'Силуэт и пластика фигуры', labelEn: 'Silhouette and form of the figure', box: [350, 520, 1530, 2770] },
+      { labelRu: 'Букет', labelEn: 'Bouquet', box: [380, 1740, 680, 1480] },
+      { labelRu: 'Надпись в нижней части листа', labelEn: 'Inscription at the lower edge', box: [420, 3290, 1370, 245] },
+    ],
+  },
+  'YP-014': {
+    width: 2708, height: 4049,
+    crops: [
+      { labelRu: 'Синяя композиция и цветовые отметки', labelEn: 'Blue composition and colour marks', box: [900, 1390, 940, 1170] },
+      { labelRu: 'Неровный верхний край бумаги', labelEn: 'Irregular upper paper edge', box: [540, 800, 1700, 720] },
+    ],
+  },
+  'YP-015': {
+    width: 2731, height: 4096,
+    crops: [
+      { labelRu: 'Свет и насыщенные синие пятна', labelEn: 'Light and saturated blue patches', box: [870, 1310, 960, 1180] },
+      { labelRu: 'Нижний край и фактура листа', labelEn: 'Lower edge and paper texture', box: [410, 2660, 1860, 680] },
+    ],
+  },
+  'YP-034': {
+    width: 4096, height: 2731,
+    crops: [
+      { labelRu: 'Крылатая фигура', labelEn: 'Winged figure', box: [1280, 800, 1320, 1300] },
+      { labelRu: 'Рельефный знак на бумаге', labelEn: 'Embossed mark on the paper', box: [1210, 1710, 500, 485] },
+      { labelRu: 'Подпись и красная отметка', labelEn: 'Signature and red mark', box: [1870, 1810, 1080, 410] },
+    ],
+  },
+};
+const curated = curatedDetails[art.id];
+const overviewDetails = [
+  { labelRu: 'Левая часть', labelEn: 'Left area', pos: '25% 35%' },
+  { labelRu: 'Правая часть', labelEn: 'Right area', pos: '75% 30%' },
+  { labelRu: 'Нижняя часть', labelEn: 'Lower area', pos: '50% 85%' },
+];
+---
+
+<html lang="ru" data-lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content={`Юрий Подолин — ${titleRu}. Произведение из частной коллекции, каталожный номер ${art.id}.`} />
+  <title>{titleRu} · Юрий Подолин · Частная коллекция</title>
+  <meta property="og:type" content="article"/>
+  <meta property="og:title" content={`${titleRu} — Yuri Podolin`}/>
+  <meta property="og:image" content={new URL(art.image, Astro.url).href}/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body class="bg-[#0a0a0a] text-neutral-200 font-sans min-h-screen">
+  <header class="border-b border-neutral-800/80 bg-[#0a0a0a]/95">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 min-h-20 flex flex-wrap gap-3 justify-between items-center py-4">
+      <a href="/" class="font-serif text-2xl tracking-wide hover:text-white">Y. Podolin</a>
+      <div class="flex gap-4 items-center">
+        <a href="/collection/" class="text-sm text-neutral-400 hover:text-white">
+          <span class="lang-ru">← Коллекция</span>
+          <span class="lang-en">← Collection</span>
+        </a>
+        <div class="flex gap-1 border border-neutral-800 p-1 rounded" aria-label="Language">
+          <button type="button" id="btn-ru" aria-pressed="true" class="px-2 py-1 text-xs lang-btn-active rounded">RU</button>
+          <button type="button" id="btn-en" aria-pressed="false" class="px-2 py-1 text-xs text-neutral-400 rounded">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-5 md:px-8 py-8 md:py-12">
+    <nav class="text-xs tracking-wider uppercase text-neutral-400 mb-8" aria-label="Breadcrumb">
+      <a href="/collection/" class="hover:text-neutral-200"><span class="lang-ru">Коллекция</span><span class="lang-en">Collection</span></a>
+      <span aria-hidden="true"> / </span>
+      <span>{art.id}</span>
+    </nav>
+
+    <div class="grid lg:grid-cols-[minmax(0,1.55fr)_minmax(280px,0.8fr)] gap-8 xl:gap-16 items-start">
+      <section aria-label="Изображение произведения / Artwork reproduction">
+        <div id="image-viewport" class="relative bg-[#111] border border-neutral-800 overflow-hidden flex items-center justify-center min-h-64 max-h-[76vh] rounded-sm">
+          <img id="artwork-image" src={art.image} alt={`Юрий Подолин — ${titleRu}, ${art.id}`}
+               class="block max-w-full max-h-[76vh] h-auto object-contain select-none"
+               draggable="false" loading="eager" decoding="async"/>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_10rem] items-start gap-x-4 gap-y-3 pt-3">
+          <p class="text-xs text-neutral-400 max-w-lg min-w-0 leading-relaxed">
+            <span class="lang-ru">Фотография оригинала. Паспарту сохранено в кадре, если присутствует.</span>
+            <span class="lang-en">Photograph of the original. The mount is retained in the image where present.</span>
+          </p>
+          <div class="flex flex-col items-end gap-2 w-40 justify-self-end">
+            <button id="zoom-toggle" type="button" aria-pressed="false" aria-controls="image-viewport" class="w-full whitespace-nowrap border border-neutral-700 rounded px-4 py-2 text-sm text-neutral-300 hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+              <span class="lang-ru zoom-in">Увеличить ×2</span>
+              <span class="lang-en zoom-in">Zoom ×2</span>
+              <span class="lang-ru zoom-out">Уменьшить</span>
+              <span class="lang-en zoom-out">Zoom out</span>
+            </button>
+            <p id="zoom-hint" hidden class="text-xs text-neutral-400 text-right w-full">
+              <span class="lang-ru">Перетаскивайте изображение для просмотра деталей</span>
+              <span class="lang-en">Drag the image to explore details</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lg:pt-4">
+        <div class="text-xs font-mono tracking-widest text-neutral-400 mb-4">{art.id} / {String(index + 1).padStart(2, '0')}—{artworks.length}</div>
+        <h1 class="font-serif text-4xl md:text-5xl leading-tight mb-3">
+          <span class="lang-ru">{titleRu}</span><span class="lang-en">{titleEn}</span>
+        </h1>
+        {art.proposedTitleRu ? (
+          <p class="text-sm text-neutral-400 mb-8">
+            <span class="lang-ru">Редакционное название · Авторское название не установлено</span>
+            <span class="lang-en">Editorial title · Original title not established</span>
+          </p>
+        ) : (
+          <p class="text-sm text-neutral-400 mb-8">
+            <span class="lang-ru">Авторское название не установлено</span>
+            <span class="lang-en">Original title not established</span>
+          </p>
+        )}
+
+        <dl class="border-t border-neutral-800 divide-y divide-neutral-800/80 text-sm">
+          <div class="py-4 flex gap-4 justify-between">
+            <dt class="text-neutral-400"><span class="lang-ru">Автор</span><span class="lang-en">Artist</span></dt>
+            <dd class="text-right"><span class="lang-ru">Юрий Подолин</span><span class="lang-en">Yuri Podolin</span></dd>
+          </div>
+          <div class="py-4 flex gap-4 justify-between">
+            <dt class="text-neutral-400"><span class="lang-ru">Дата создания</span><span class="lang-en">Date</span></dt>
+            <dd class="text-right">{art.year ?? <span><span class="lang-ru">Не установлена</span><span class="lang-en">Unknown</span></span>}</dd>
+          </div>
+          <div class="py-4 flex gap-4 justify-between">
+            <dt class="text-neutral-400"><span class="lang-ru">Техника</span><span class="lang-en">Technique</span></dt>
+            <dd class="text-right max-w-[65%]">
+              {art.mediumRu ? <><span class="lang-ru">{art.mediumRu}</span><span class="lang-en">{art.mediumEn}</span></> :
+                <><span class="lang-ru">Не установлена</span><span class="lang-en">Unknown</span></>}
+            </dd>
+          </div>
+          <div class="py-4 flex gap-4 justify-between">
+            <dt class="text-neutral-400"><span class="lang-ru">Размеры</span><span class="lang-en">Dimensions</span></dt>
+            <dd class="text-right">{art.paperHeightCm && art.paperWidthCm
+              ? `${art.paperHeightCm} × ${art.paperWidthCm} см`
+              : <><span class="lang-ru">Не установлены</span><span class="lang-en">Not established</span></>}</dd>
+          </div>
+        </dl>
+
+        {art.techniqueHypothesisRu && (
+          <div class="mt-6 border-l-2 border-neutral-700 pl-4 text-sm text-neutral-400 leading-relaxed">
+            <p class="font-medium text-neutral-300 mb-1"><span class="lang-ru">Предварительное наблюдение</span><span class="lang-en">Preliminary observation</span></p>
+            <span class="lang-ru">{art.techniqueHypothesisRu}</span>
+            <span class="lang-en">{art.techniqueHypothesisEn}</span>
+          </div>
+        )}
+        {art.visualNoteRu && (
+          <div class="mt-6 text-base text-neutral-300 leading-relaxed">
+            <h2 class="font-serif text-xl text-neutral-200 mb-2"><span class="lang-ru">О произведении</span><span class="lang-en">About the work</span></h2>
+            <p><span class="lang-ru">{art.visualNoteRu}</span><span class="lang-en">{art.visualNoteEn}</span></p>
+          </div>
+        )}
+        {art.authorPassepartout && (
+          <p class="mt-6 text-sm text-neutral-400">
+            <span class="lang-ru">Тёмное паспарту является частью авторского оформления, а не фоном фотографии.</span>
+            <span class="lang-en">The dark passepartout is part of the artist's presentation, not a photographic backdrop.</span>
+          </p>
+        )}
+        <div class="mt-10 border-t border-neutral-800 pt-5 flex items-center justify-between gap-4">
+          <a href={`/collection/${prev.id.toLowerCase()}/`} class="text-sm text-neutral-400 hover:text-white">
+            <span class="lang-ru">← Предыдущая</span><span class="lang-en">← Previous</span>
+          </a>
+          <a href={`/collection/${next.id.toLowerCase()}/`} class="text-sm text-neutral-400 hover:text-white text-right">
+            <span class="lang-ru">Следующая →</span><span class="lang-en">Next →</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <section class="mt-20 border-t border-neutral-800 pt-10">
+      <h2 class="font-serif text-3xl mb-3"><span class="lang-ru">Фрагменты произведения</span><span class="lang-en">Artwork details</span></h2>
+      <p class="text-sm text-neutral-400 mb-8 max-w-2xl leading-relaxed">
+        <span class="lang-ru">Увеличенные фрагменты фотографии оригинала.</span>
+        <span class="lang-en">Enlarged details from the photograph of the original.</span>
+      </p>
+      {curated ? (
+        <div class="curated-detail-grid">
+          {[curated.crops.slice(0, 1), curated.crops.slice(1)].map((group, groupIndex) => (
+            <div class={groupIndex === 0 ? 'curated-primary' : 'curated-secondary'}>
+              {group.map(detail => (
+                <figure>
+                  <svg class="block w-full h-auto bg-[#151515] border border-neutral-800" viewBox={detail.box.join(' ')} role="img" aria-label={`${detail.labelRu} / ${detail.labelEn}`} style={`aspect-ratio:${detail.box[2]} / ${detail.box[3]}`}>
+                    <image href={art.image} x="0" y="0" width={curated.width} height={curated.height} />
+                  </svg>
+                  <figcaption class="text-sm text-neutral-300 mt-3">
+                    <span class="lang-ru">{detail.labelRu}</span><span class="lang-en">{detail.labelEn}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <>
+          <p class="text-xs text-neutral-400 mb-4"><span class="lang-ru">Обзорные кадры</span><span class="lang-en">Overview crops</span></p>
+          <div class="grid sm:grid-cols-3 gap-5">
+            {overviewDetails.map(detail => (
+              <figure>
+                <div class="aspect-square bg-[#151515] border border-neutral-800 overflow-hidden"
+                  style={`background-image:url('${art.image}');background-size:230% auto;background-position:${detail.pos};background-repeat:no-repeat`}>
+                </div>
+                <figcaption class="text-sm text-neutral-400 mt-3">
+                  <span class="lang-ru">{detail.labelRu}</span><span class="lang-en">{detail.labelEn}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </>
+      )}
+    </section>
+  </main>
+
+  <footer class="border-t border-neutral-800 mt-16 py-8 px-6 text-center text-xs text-neutral-400">
+    <span class="lang-ru">Частная коллекция произведений Юрия Подолина</span>
+    <span class="lang-en">Private collection of works by Yuri Podolin</span>
+  </footer>
+
+<script>
+  const ru = document.getElementById('btn-ru');
+  const en = document.getElementById('btn-en');
+  const root = document.documentElement;
+  function setLang(lang: 'ru' | 'en') {
+    try { localStorage.setItem('podolin-lang', lang); } catch {}
+    root.lang = lang;
+    root.dataset.lang = lang;
+    ru?.setAttribute('aria-pressed', String(lang === 'ru'));
+    en?.setAttribute('aria-pressed', String(lang === 'en'));
+    ru?.classList.toggle('lang-btn-active', lang === 'ru');
+    en?.classList.toggle('lang-btn-active', lang === 'en');
+    ru?.classList.toggle('text-neutral-400', lang !== 'ru');
+    en?.classList.toggle('text-neutral-400', lang !== 'en');
+  }
+  ru?.addEventListener('click', () => setLang('ru'));
+  en?.addEventListener('click', () => setLang('en'));
+  try { setLang(localStorage.getItem('podolin-lang') === 'en' ? 'en' : 'ru'); } catch { setLang('ru'); }
+  const zoom = document.getElementById('zoom-toggle');
+  const img = document.getElementById('artwork-image');
+  const viewport = document.getElementById('image-viewport');
+  const zoomHint = document.getElementById('zoom-hint');
+  let magnified = false;
+  let offsetX = 0;
+  let offsetY = 0;
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let originX = 0;
+  let originY = 0;
+  let dragging = false;
+
+  function clamp(value: number, min: number, max: number) {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function renderZoom() {
+    if (!img || !viewport || !zoom) return;
+
+    // CSS transforms do not affect layout. Keep the image centered and
+    // constrain any panning to the displayed, scaled artwork bounds.
+    const maxX = Math.max(0, (img.offsetWidth * 2 - viewport.clientWidth) / 2);
+    const maxY = Math.max(0, (img.offsetHeight * 2 - viewport.clientHeight) / 2);
+    offsetX = magnified ? clamp(offsetX, -maxX, maxX) : 0;
+    offsetY = magnified ? clamp(offsetY, -maxY, maxY) : 0;
+
+    img.style.transform = magnified
+      ? `translate3d(${offsetX}px, ${offsetY}px, 0) scale(2)`
+      : '';
+    zoom.setAttribute('aria-pressed', String(magnified));
+    viewport.classList.toggle('zoom-active', magnified);
+    if (zoomHint) zoomHint.hidden = !magnified;
+  }
+
+  zoom?.addEventListener('click', () => {
+    magnified = !magnified;
+    if (!magnified) {
+      offsetX = 0;
+      offsetY = 0;
+      dragging = false;
+      viewport?.classList.remove('is-panning');
+    }
+    renderZoom();
+  });
+
+  img?.addEventListener('pointerdown', (event: PointerEvent) => {
+    if (!magnified || !img || event.button !== 0) return;
+    dragging = true;
+    dragStartX = event.clientX;
+    dragStartY = event.clientY;
+    originX = offsetX;
+    originY = offsetY;
+    img.setPointerCapture(event.pointerId);
+    viewport?.classList.add('is-panning');
+    event.preventDefault();
+  });
+
+  img?.addEventListener('pointermove', (event: PointerEvent) => {
+    if (!dragging || !magnified) return;
+    offsetX = originX + (event.clientX - dragStartX);
+    offsetY = originY + (event.clientY - dragStartY);
+    renderZoom();
+  });
+
+  function stopPanning() {
+    dragging = false;
+    viewport?.classList.remove('is-panning');
+  }
+
+  img?.addEventListener('pointerup', stopPanning);
+  img?.addEventListener('pointercancel', stopPanning);
+  img?.addEventListener('lostpointercapture', stopPanning);
+  window.addEventListener('resize', renderZoom);
+
+</script>
+<style is:global>
+  body { font-family: 'Inter', sans-serif; }
+  .font-serif { font-family: 'Cormorant Garamond', serif; }
+  html[data-lang="ru"] .lang-en, html[data-lang="en"] .lang-ru { display: none !important; }
+  .lang-btn-active { background:#262626;color:#f5f5f5 !important; }
+  .curated-detail-grid { display:grid; gap:24px; align-items:start; max-width:100%; }
+  .curated-primary, .curated-secondary { display:flex; flex-direction:column; gap:24px; min-width:0; }
+  @media (min-width:640px) {
+    .curated-detail-grid { grid-template-columns:minmax(0,1.3fr) minmax(0,320px); max-width:1024px; }
+  }
+  #artwork-image { transform-origin:center center; transition:transform 180ms ease-out; }
+  #image-viewport.zoom-active #artwork-image { cursor:grab; touch-action:none; }
+  #image-viewport.zoom-active.is-panning #artwork-image { cursor:grabbing; transition:none; }
+  #zoom-toggle .zoom-out { display:none; }
+  #zoom-toggle[aria-pressed="true"] .zoom-in { display:none; }
+  #zoom-toggle[aria-pressed="true"] .zoom-out { display:inline; }
+  @media (prefers-reduced-motion: reduce) {
+    #artwork-image { transition:none; }
+  }
+</style>
+</body>
+</html>

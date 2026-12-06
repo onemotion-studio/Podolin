@@ -1,0 +1,309 @@
+---
+import '../../styles/global.css';
+import { artworks, displayTitle } from '../../data/artworks';
+---
+
+<html lang="ru" data-lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Collection | Yuri Podolin</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#0a0a0a] text-neutral-200 font-sans antialiased selection:bg-neutral-800">
+
+    <!-- Навигация -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/70 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="/" class="font-serif text-2xl tracking-wide font-medium text-neutral-100">Y. Podolin</a>
+            
+            <div class="flex items-center gap-8">
+                <nav class="hidden md:flex gap-8 text-sm font-medium text-neutral-400">
+                    <a href="#gallery" class="hover:text-neutral-100 transition-colors">
+                        <span class="lang-ru">Коллекция</span>
+                        <span class="lang-en">Collection</span>
+                    </a>
+                    <a href="/#about" class="hover:text-neutral-100 transition-colors">
+                        <span class="lang-ru">О художнике</span>
+                        <span class="lang-en">About</span>
+                    </a>
+                    <a href="/#contacts" class="hover:text-neutral-100 transition-colors">
+                        <span class="lang-ru">Контакты</span>
+                        <span class="lang-en">Contacts</span>
+                    </a>
+                </nav>
+
+                <!-- Компактная навигация на мобильных устройствах -->
+                <details class="relative md:hidden">
+                    <summary class="list-none cursor-pointer px-3 py-2 text-sm text-neutral-300 border border-neutral-800 rounded" aria-label="Меню / Menu">
+                        <span class="lang-ru">Меню</span>
+                        <span class="lang-en">Menu</span>
+                    </summary>
+                    <nav class="absolute top-full right-0 mt-2 w-44 flex flex-col gap-1 bg-neutral-900 border border-neutral-800 p-2 rounded shadow-xl">
+                        <a class="px-3 py-2 text-sm hover:bg-neutral-800 rounded" href="#gallery">
+                            <span class="lang-ru">Коллекция</span><span class="lang-en">Collection</span>
+                        </a>
+                        <a class="px-3 py-2 text-sm hover:bg-neutral-800 rounded" href="/#about">
+                            <span class="lang-ru">О художнике</span><span class="lang-en">About</span>
+                        </a>
+                        <a class="px-3 py-2 text-sm hover:bg-neutral-800 rounded" href="/#contacts">
+                            <span class="lang-ru">Контакты</span><span class="lang-en">Contacts</span>
+                        </a>
+                    </nav>
+                </details>
+
+                <!-- Переключатель языков -->
+                <div class="flex gap-2 text-xs font-medium border border-neutral-800 p-1 rounded bg-neutral-900/50">
+                    <button id="btn-ru" class="px-2 py-1 rounded transition-colors lang-btn-active">RU</button>
+                    <button id="btn-en" class="px-2 py-1 rounded transition-colors text-neutral-500 hover:text-neutral-200">EN</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Блок Галереи -->
+        <section id="gallery" class="pt-36 pb-24 px-6 bg-[#0a0a0a]">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-6 border-b border-neutral-800 pb-6">
+                    <div>
+                        <h1 class="font-serif text-4xl md:text-5xl text-neutral-100 mb-3">
+                            <span class="lang-ru">Коллекция</span>
+                            <span class="lang-en">Collection</span>
+                        </h1>
+                        <p class="text-sm text-neutral-400 max-w-xl">
+                            <span class="lang-ru">Названия произведений предложены составителями коллекции. Авторские названия не установлены.</span>
+                            <span class="lang-en">Titles are assigned by the collection editors. The artist’s original titles are not established.</span>
+                        </p>
+                    </div>
+                    <div class="text-sm text-neutral-500 font-mono">
+                        <span class="lang-ru">{artworks.length} произведений</span>
+                        <span class="lang-en">{artworks.length} artworks</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+                    <div class="w-full sm:max-w-md relative">
+                        <label for="catalogue-search" class="sr-only"><span class="lang-ru">Поиск по каталогу</span><span class="lang-en">Search the catalogue</span></label>
+                        <input id="catalogue-search" type="search" autocomplete="off" placeholder="Название или номер произведения" class="w-full bg-[#111] border border-neutral-700 rounded px-4 py-3 text-sm text-neutral-200 placeholder:text-neutral-400 focus:border-neutral-400 focus:outline-none" />
+                    </div>
+                    <p id="search-count" class="text-xs text-neutral-400" aria-live="polite"></p>
+                </div>
+                <p id="search-empty" hidden class="text-neutral-400 py-16 text-center"><span class="lang-ru">Произведения не найдены. Попробуйте другой запрос.</span><span class="lang-en">No works found. Try a different search.</span></p>
+                <!-- Masonry catalogue -->
+                <div class="columns-1 sm:columns-2 lg:columns-3 gap-8 lg:gap-10">
+                    {artworks.map((art, index) => (
+                        <article class="art-item break-inside-avoid mb-10" data-index={index} data-src={art.image} data-id={art.id} data-search={`${art.id} ${displayTitle(art,'ru')} ${displayTitle(art,'en')}`}>
+                            <button type="button" class="art-preview block w-full overflow-hidden cursor-zoom-in border border-neutral-800/60 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-white group" aria-label={`Просмотр / View: ${displayTitle(art,'ru')} · ${art.id}`}>
+                                <img src={art.image} alt={`Юрий Подолин — ${displayTitle(art,'ru')}, ${art.id}`} class="block w-full h-auto object-contain transition-transform duration-500 motion-safe:group-hover:scale-[1.015]" loading="lazy" decoding="async" />
+                            </button>
+                            <a href={`/collection/${art.id.toLowerCase()}/`} class="group flex items-start justify-between gap-3 pt-3 pb-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+                                <div class="min-w-0">
+                                    <h2 class="font-serif text-xl md:text-2xl leading-tight text-neutral-200 group-hover:text-white"><span class="lang-ru">{displayTitle(art,'ru')}</span><span class="lang-en">{displayTitle(art,'en')}</span></h2>
+                                    <p class="text-xs tracking-wider font-mono text-neutral-400 mt-1.5">{art.id}</p>
+                                </div>
+                                <span aria-hidden="true" class="text-neutral-400 text-lg leading-tight group-hover:text-white">↗</span>
+                            </a>
+                        </article>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Компонент Lightbox -->
+    <div id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Просмотр произведения / Artwork viewer" inert class="fixed inset-0 z-50 bg-[#050505]/98 opacity-0 pointer-events-none transition-opacity duration-300 flex flex-col justify-between p-4 md:p-8">
+        <div class="absolute inset-0 cursor-zoom-out" id="lightbox-bg"></div>
+        <div class="relative z-10 flex flex-col justify-between h-full w-full">
+            <div class="flex justify-between items-center w-full max-w-7xl mx-auto h-16 px-4">
+                <span id="lightbox-id" class="font-mono text-sm tracking-widest text-neutral-400"></span>
+                <button id="lightbox-close" class="text-neutral-400 hover:text-white transition-colors text-xs tracking-widest uppercase p-2 cursor-pointer">
+                    <span class="lang-ru">Закрыть ✕</span>
+                    <span class="lang-en">Close ✕</span>
+                </button>
+            </div>
+
+            <div class="relative flex items-center justify-center flex-1 max-w-5xl w-full mx-auto my-4 px-4 md:px-12">
+                <button id="lightbox-prev" aria-label="Предыдущая работа / Previous artwork" class="absolute left-0 lg:-left-12 z-20 p-4 text-neutral-500 hover:text-white transition-colors text-3xl font-light select-none hidden md:block cursor-pointer">←</button>
+                <img id="lightbox-img" src="" alt="Large View" class="max-w-full max-h-[70vh] md:max-h-[75vh] object-contain select-none shadow-2xl border border-neutral-900/50 cursor-pointer" />
+                <button id="lightbox-next" aria-label="Следующая работа / Next artwork" class="absolute right-0 lg:-right-12 z-20 p-4 text-neutral-500 hover:text-white transition-colors text-3xl font-light select-none hidden md:block cursor-pointer">→</button>
+            </div>
+
+            <div class="min-h-16 flex flex-wrap items-center justify-center gap-6 text-xs text-neutral-500 font-mono">
+                <span id="lightbox-counter"></span>
+                <a id="lightbox-detail-link" href="/collection/" class="px-3 py-2 border border-neutral-700 text-neutral-200 hover:bg-neutral-800 rounded">
+                    <span class="lang-ru">Страница произведения ↗</span>
+                    <span class="lang-en">Artwork details ↗</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Скрипты -->
+    <script>
+        // --- 1. Языковая панель ---
+        const btnRu = document.getElementById('btn-ru');
+        const btnEn = document.getElementById('btn-en');
+        const html = document.documentElement;
+
+        function setLang(lang: 'ru' | 'en') {
+            try { localStorage.setItem('podolin-lang', lang); } catch {}
+            html.setAttribute('data-lang', lang);
+            html.setAttribute('lang', lang);
+            btnRu?.setAttribute('aria-pressed', String(lang === 'ru'));
+            btnEn?.setAttribute('aria-pressed', String(lang === 'en'));
+            if (lang === 'ru') {
+                btnRu?.classList.add('lang-btn-active');
+                btnRu?.classList.remove('text-neutral-500');
+                btnEn?.classList.remove('lang-btn-active');
+                btnEn?.classList.add('text-neutral-500');
+            } else {
+                btnEn?.classList.add('lang-btn-active');
+                btnEn?.classList.remove('text-neutral-500');
+                btnRu?.classList.remove('lang-btn-active');
+                btnRu?.classList.add('text-neutral-500');
+            }
+        }
+
+        btnRu?.addEventListener('click', () => setLang('ru'));
+        btnEn?.addEventListener('click', () => setLang('en'));
+        try { setLang(localStorage.getItem('podolin-lang') === 'en' ? 'en' : 'ru'); } catch { setLang('ru'); }
+
+
+        // --- 3. ЛОГИКА ГАЛЕРЕИ (LIGHTBOX) ---
+        const artItems = Array.from(document.querySelectorAll<HTMLElement>('.art-item'));
+        const search = document.querySelector<HTMLInputElement>('#catalogue-search');
+        const searchCount = document.getElementById('search-count');
+        const searchEmpty = document.getElementById('search-empty');
+        let visibleItems = artItems;
+        const normalize = (value: string) => value.toLocaleLowerCase().replace(/ё/g, 'е').trim();
+        function filterWorks() {
+            const query = normalize(search?.value || '');
+            const lang = html.dataset.lang === 'en' ? 'en' : 'ru';
+            if (search) search.placeholder = lang === 'en' ? 'Title or catalogue number' : 'Название или номер произведения';
+            visibleItems = artItems.filter(item => {
+                const match = normalize(item.dataset.search || '').includes(query);
+                item.hidden = !match;
+                return match;
+            });
+            if (searchCount) searchCount.textContent = query ? (lang === 'en' ? `${visibleItems.length} of ${artItems.length}` : `${visibleItems.length} из ${artItems.length}`) : '';
+            if (searchEmpty) searchEmpty.hidden = visibleItems.length !== 0;
+        }
+        search?.addEventListener('input', filterWorks);
+        btnRu?.addEventListener('click', filterWorks);
+        btnEn?.addEventListener('click', filterWorks);
+        filterWorks();
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxId = document.getElementById('lightbox-id');
+        const lightboxCounter = document.getElementById('lightbox-counter');
+        const lightboxDetailLink = document.getElementById('lightbox-detail-link');
+        const lightboxBg = document.getElementById('lightbox-bg');
+        const lightboxClose = document.getElementById('lightbox-close');
+        const lightboxPrev = document.getElementById('lightbox-prev');
+        const lightboxNext = document.getElementById('lightbox-next');
+
+        let currentIndex = 0;
+
+        function openLightbox(index: number) {
+            const item = visibleItems[index];
+            if (!item) return;
+            currentIndex = index;
+            const src = item.getAttribute('data-src') || '';
+            const id = item.getAttribute('data-id') || '';
+
+            if (lightboxImg instanceof HTMLImageElement) { lightboxImg.src = src; lightboxImg.alt = item.querySelector('img')?.alt || id; }
+            if (lightboxId) lightboxId.textContent = id;
+            if (lightboxCounter) lightboxCounter.textContent = `${currentIndex + 1} / ${visibleItems.length}`;
+            if (lightboxDetailLink) lightboxDetailLink.setAttribute('href', `/collection/${id.toLowerCase()}/`);
+
+            lightbox?.removeAttribute('inert');
+            lightbox?.setAttribute('aria-hidden', 'false');
+            lightbox?.classList.remove('pointer-events-none', 'opacity-0');
+            lightbox?.classList.add('opacity-100');
+            document.body.style.overflow = 'hidden';
+            lightboxClose?.focus();
+        }
+
+        function closeLightbox() {
+            lightbox?.classList.remove('opacity-100');
+            lightbox?.classList.add('pointer-events-none', 'opacity-0');
+            lightbox?.setAttribute('inert', '');
+            lightbox?.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            visibleItems[currentIndex]?.querySelector<HTMLButtonElement>('.art-preview')?.focus();
+            setTimeout(() => {
+                if (lightboxImg instanceof HTMLImageElement && lightbox?.getAttribute('aria-hidden') === 'true') lightboxImg.removeAttribute('src');
+            }, 300);
+        }
+
+        function showNext() {
+            if (currentIndex < visibleItems.length - 1) {
+                openLightbox(currentIndex + 1);
+            } else {
+                openLightbox(0);
+            }
+        }
+
+        function showPrev() {
+            if (currentIndex > 0) {
+                openLightbox(currentIndex - 1);
+            } else {
+                openLightbox(visibleItems.length - 1);
+            }
+        }
+
+        artItems.forEach(item => {
+            item.querySelector('.art-preview')?.addEventListener('click', () => openLightbox(visibleItems.indexOf(item)));
+        });
+
+        lightboxClose?.addEventListener('click', closeLightbox);
+        lightboxBg?.addEventListener('click', closeLightbox);
+        lightboxNext?.addEventListener('click', (e) => { e.stopPropagation(); showNext(); });
+        lightboxPrev?.addEventListener('click', (e) => { e.stopPropagation(); showPrev(); });
+        lightboxImg?.addEventListener('click', (e) => { e.stopPropagation(); showNext(); });
+
+        document.addEventListener('keydown', (e) => {
+            if (lightbox?.classList.contains('opacity-100')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowRight') showNext();
+                if (e.key === 'ArrowLeft') showPrev();
+            }
+        });
+
+
+    </script>
+</body>
+<style is:global>
+    body { font-family: 'Inter', sans-serif; }
+    .font-serif { font-family: 'Cormorant Garamond', serif; }
+    html { scroll-behavior: smooth; }
+
+    .art-item[hidden], #search-empty[hidden] { display: none !important; }
+    /* --- Анимации появления --- */
+    .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease-out;
+    }
+    .reveal.active {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .reveal { transition: none; transform: none; }
+        .hero-slide { transition: none; }
+    }
+    html[data-lang="ru"] .lang-en { display: none !important; }
+    html[data-lang="en"] .lang-ru { display: none !important; }
+    .lang-btn-active { background-color: #262626; color: #f5f5f5 !important; }
+</style>
+</html>
