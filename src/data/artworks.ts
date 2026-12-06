@@ -256,6 +256,32 @@ const workingRecords: Record<string, WorkingRecord> = {
     visualNoteRu: 'Фигура в горизонтальной, словно полулежащей позе обозначена тёплыми красноватыми линиями. Плотное пятно в области головы контрастирует с лёгкими контурами корпуса и окружающим светлым пространством.',
     visualNoteEn: 'A figure in a horizontal, seemingly reclining pose is traced in warm reddish lines. A dense mark around the head contrasts with the delicate contours of the body and the surrounding pale space.',
   },
+  // YP-043–047: preliminary visual descriptions from the enlarged catalogue screenshot.
+  'YP-043': {
+    motifs: ['colour-line', 'space'],
+    visualNoteRu: 'В небольшом синем прямоугольнике светлое пятно справа напоминает очертания лица. Насыщенное синее поле противопоставлено широким светлым полям листа с неровными краями.',
+    visualNoteEn: 'Within a small blue rectangle, a pale area on the right recalls the contours of a face. The saturated blue field contrasts with broad pale margins and irregular paper edges.',
+  },
+  'YP-044': {
+    motifs: ['colour-line', 'space'],
+    visualNoteRu: 'Светлые и тёмные синие пятна образуют неоднородное изображение внутри небольшого прямоугольника. Широкие поля и отдельные цветовые отметки на бумаге связывают центральную композицию с фактурой листа.',
+    visualNoteEn: 'Light and dark blue patches form a varied image within a small rectangle. Broad margins and isolated colour marks on the paper connect the central composition with the texture of the sheet.',
+  },
+  'YP-045': {
+    motifs: ['space', 'colour-line'],
+    visualNoteRu: 'Красновато-коричневая архитектурная композиция выстроена вокруг высокой башни с куполообразным завершением. Плотная группа строений внизу противопоставлена более свободному светлому пространству над ней.',
+    visualNoteEn: 'A reddish-brown architectural composition is arranged around a tall tower with a dome-like top. The dense cluster of buildings below contrasts with the more open pale space above.',
+  },
+  'YP-046': {
+    motifs: ['figure', 'space'],
+    visualNoteRu: 'Лёгкие красноватые линии и небольшие пятна растянуты вдоль горизонтального листа. Более выраженный вертикальный мотив справа уравновешивает рассеянные штрихи слева.',
+    visualNoteEn: 'Delicate reddish lines and small marks extend across the horizontal sheet. A more pronounced upright motif on the right balances scattered strokes on the left.',
+  },
+  'YP-047': {
+    motifs: ['figure', 'colour-line'],
+    visualNoteRu: 'Фигурный мотив в средней части горизонтальной композиции проступает среди близких по тону охристо-оранжевых пятен. Мягкие переходы между светлыми и тёмными участками подчёркивают округлые очертания центральной формы.',
+    visualNoteEn: 'A figurative motif in the middle of the horizontal composition emerges among closely related ochre and orange patches. Soft transitions between light and dark areas emphasise the rounded contours of the central form.',
+  },
   'YP-050': {
     authorPassepartout: true,
   },
