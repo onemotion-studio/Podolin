@@ -379,3 +379,16 @@ export const displayTitle = (art: Artwork, lang: 'ru' | 'en' = 'ru') =>
   lang === 'ru'
     ? art.proposedTitleRu ?? `Произведение ${art.id}`
     : art.proposedTitleEn ?? `Artwork ${art.id}`;
+
+
+// Provisional editorial selections based on visual observations; not artist-defined series.
+// A work may appear in several selections. All works remain available in the complete catalogue.
+export const thematicSelections = [
+  { id: 'gesture', ru: 'Фигура и жест', en: 'Figure and gesture', artworkIds: ['YP-004', 'YP-009', 'YP-010', 'YP-012', 'YP-024', 'YP-026', 'YP-029', 'YP-031', 'YP-036', 'YP-038', 'YP-039', 'YP-042', 'YP-048', 'YP-049'] },
+  { id: 'scenes', ru: 'Камерные сцены', en: 'Intimate scenes', artworkIds: ['YP-001', 'YP-006', 'YP-011', 'YP-013', 'YP-020', 'YP-021', 'YP-028', 'YP-035', 'YP-041', 'YP-051'] },
+  { id: 'movement', ru: 'Движение и полёт', en: 'Movement and flight', artworkIds: ['YP-009', 'YP-016', 'YP-018', 'YP-019', 'YP-023', 'YP-030', 'YP-031', 'YP-034', 'YP-040'] },
+  { id: 'blue', ru: 'Синие миниатюры', en: 'Blue miniatures', artworkIds: ['YP-014', 'YP-015', 'YP-043', 'YP-044'] },
+  { id: 'colour', ru: 'Цветовые поля', en: 'Fields of colour', artworkIds: ['YP-002', 'YP-007', 'YP-017', 'YP-025', 'YP-027', 'YP-028', 'YP-029', 'YP-032', 'YP-037', 'YP-047'] },
+  { id: 'line', ru: 'Линия и пространство', en: 'Line and space', artworkIds: ['YP-003', 'YP-005', 'YP-013', 'YP-022', 'YP-033', 'YP-038', 'YP-039', 'YP-046', 'YP-050', 'YP-051'] },
+  { id: 'objects', ru: 'Предметы и архитектура', en: 'Objects and architecture', artworkIds: ['YP-001', 'YP-007', 'YP-021', 'YP-041', 'YP-045'] },
+];
